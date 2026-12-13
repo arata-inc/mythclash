@@ -1375,8 +1375,8 @@ function sprite(g,c,p,rim){
   s.fillStyle=sh;s.fillRect(0,0,SW,SH);
   if(D3){/* luz fixa no ecrã: vem de cima à esquerda, com contraluz azul à direita */
     const f=LF,xa=(OX-85)*RS,xb=(OX+85)*RS,kl=s.createLinearGradient(f>0?xa:xb,0,f>0?xb:xa,0);
-    kl.addColorStop(0,'rgba(255,240,210,.20)');kl.addColorStop(.5,'rgba(0,0,0,0)');kl.addColorStop(1,'rgba(6,4,24,.40)');s.fillStyle=kl;s.fillRect(0,0,SW,SH);
-    const rl=s.createLinearGradient((OX+(f>0?42:-42))*RS,0,(OX+(f>0?100:-100))*RS,0);rl.addColorStop(0,'rgba(130,180,255,0)');rl.addColorStop(1,'rgba(150,195,255,.30)');s.fillStyle=rl;s.fillRect(0,0,SW,SH);
+    kl.addColorStop(0,'rgba(255,240,210,.30)');kl.addColorStop(.5,'rgba(0,0,0,0)');kl.addColorStop(1,'rgba(6,4,24,.52)');s.fillStyle=kl;s.fillRect(0,0,SW,SH);
+    const rl=s.createLinearGradient((OX+(f>0?42:-42))*RS,0,(OX+(f>0?100:-100))*RS,0);rl.addColorStop(0,'rgba(130,180,255,0)');rl.addColorStop(1,'rgba(150,195,255,.45)');s.fillStyle=rl;s.fillRect(0,0,SW,SH);
     const tp=s.createLinearGradient(0,(OY-215)*RS,0,(OY-150)*RS);tp.addColorStop(0,'rgba(255,248,225,.16)');tp.addColorStop(1,'rgba(255,248,225,0)');s.fillStyle=tp;s.fillRect(0,0,SW,SH);
     if(SLOT>=0){const a=SC[SLOT].getContext('2d'),b=SCS[SLOT].getContext('2d');
       a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='copy';a.drawImage(SPR,0,0);
@@ -2278,8 +2278,8 @@ function scenery(){
 function floor3d(){
   const S=STAGES[stage]||STAGES[0],y0=FLOOR-14;
   g.save();g.beginPath();g.rect(-20,y0,1000,140);g.clip();
-  const gr=g.createLinearGradient(0,y0,0,544);gr.addColorStop(0,`rgba(${S.fog},.14)`);gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.38)');g.fillStyle=gr;g.fillRect(-20,y0,1000,140);
-  g.strokeStyle=`rgba(${S.fog},.07)`;g.lineWidth=1;
+  const gr=g.createLinearGradient(0,y0,0,544);gr.addColorStop(0,`rgba(${S.fog},.14)`);gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.52)');g.fillStyle=gr;g.fillRect(-20,y0,1000,140);
+  g.strokeStyle=`rgba(${S.fog},.13)`;g.lineWidth=1;
   for(let i=-16;i<=16;i++){g.beginPath();g.moveTo(480+i*13,y0);g.lineTo(480+i*98,546);g.stroke()}
   for(let k=1;k<=6;k++){const y=y0+Math.pow(k/6,1.8)*(546-y0);g.beginPath();g.moveTo(-20,y);g.lineTo(980,y);g.stroke()}
   g.restore();
@@ -2346,7 +2346,7 @@ function render(){
     const cx=Math.max(480/z,Math.min(960-480/z,v.x)),cy=Math.max(270/z,Math.min(540-270/z,v.y-90));
     g.translate(480,270);g.scale(z,z);g.translate(-(480+(cx-480)*Math.min(1,(z-1)/.22)),-(270+(cy-270)*Math.min(1,(z-1)/.22)))}
   const T0=performance.now(),camOn=D3&&!natalOn()&&!(slow>0)&&F.length===2&&F[0]&&F[1]&&(phase==='fight'||phase==='round'||phase==='ko');
-  if(camOn){const dx=Math.abs(F[0].x-F[1].x),zt=Math.max(1,Math.min(1.12,960/(dx+330)));CAM.z+=(zt-CAM.z)*.06;CAM.cx+=((F[0].x+F[1].x)/2-CAM.cx)*.08}
+  if(camOn){const dx=Math.abs(F[0].x-F[1].x),zt=Math.max(1,Math.min(1.2,960/(dx+300)));CAM.z+=(zt-CAM.z)*.06;CAM.cx+=((F[0].x+F[1].x)/2-CAM.cx)*.08}
   else{CAM.z+=(1-CAM.z)*.1;CAM.cx+=(480-CAM.cx)*.1}
   const cz=D3?CAM.z:1,ccx=Math.max(480/cz,Math.min(960-480/cz,CAM.cx));
   g.save();CAMT.z=cz>1.002?cz:1;CAMT.tx=cz>1.002?480-cz*ccx:0;CAMT.ty=cz>1.002?300-300*cz:0;
@@ -2359,8 +2359,8 @@ function render(){
     if(D3&&SCV[i]&&f.state!=='ko'&&!(f.down>0)){
       const S0=1.08*(f.c.size||1),H0=FLOOR-f.y,ice=stage===1||stage===9||stage===11;
       g.save();g.globalCompositeOperation='lighter';g.translate(f.x,FLOOR+6);g.scale(1,.2);const pl=g.createRadialGradient(0,0,6,0,0,170);pl.addColorStop(0,'rgba(255,225,170,.16)');pl.addColorStop(1,'rgba(255,225,170,0)');g.fillStyle=pl;g.beginPath();g.arc(0,0,170,0,7);g.fill();g.restore();
-      g.save();g.beginPath();g.rect(-20,FLOOR+3,1000,150);g.clip();g.globalAlpha=ice?.30:.11;g.transform(f.face*S0,0,0,-.8*S0,f.x,FLOOR+6+.8*H0);g.drawImage(SC[i],-OX,-OY,520,420);g.restore();
-      g.save();g.globalAlpha=.20*k;for(const o of [-3,0,3]){g.save();g.transform(f.face*S0,0,-.5*S0,-.16*S0,f.x+.5*H0+o,FLOOR+6+.16*H0);g.drawImage(SCS[i],-OX,-OY,520,420);g.restore()}g.restore();
+      g.save();g.beginPath();g.rect(-20,FLOOR+3,1000,150);g.clip();g.globalAlpha=ice?.40:.20;g.transform(f.face*S0,0,0,-.8*S0,f.x,FLOOR+6+.8*H0);g.drawImage(SC[i],-OX,-OY,520,420);g.restore();
+      g.save();g.globalAlpha=.36*k;for(const o of [-3,0,3]){g.save();g.transform(f.face*S0,0,-.5*S0,-.16*S0,f.x+.5*H0+o,FLOOR+6+.16*H0);g.drawImage(SCS[i],-OX,-OY,520,420);g.restore()}g.restore();
     }
     g.fillStyle=D3?'rgba(0,0,0,.40)':'rgba(0,0,0,.55)';g.beginPath();g.ellipse(f.x,FLOOR+6,(D3?44:56)*k,(D3?7:10)*k,0,0,7);g.fill();
     g.strokeStyle=i?'rgba(71,200,232,.8)':'rgba(255,107,87,.8)';g.lineWidth=2;g.beginPath();g.ellipse(f.x,FLOOR+6,60*k,12*k,0,0,7);g.stroke();
@@ -2491,7 +2491,7 @@ function render(){
   fxs.forEach(s=>{const q=1-s.l/s.m;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=`rgba(${s.c},${1-q})`;g.lineWidth=10*(1-q)+1;g.beginPath();g.ellipse(s.x,s.y,20+q*s.r,(20+q*s.r)*.8,0,0,7);g.stroke();g.restore()});
   g.restore();vignette();if(D3)grade3d();
   g.restore();
-  if(D3&&!D3U){D3T+=performance.now()-T0;if(++D3N>=150){if(D3T/D3N>22){D3=false;syncOpt();saveOpt()}D3T=0;D3N=0}}
+  if(D3&&!D3U){D3T+=performance.now()-T0;if(++D3N>=150){if(D3T/D3N>45){D3=false;syncOpt()}D3T=0;D3N=0}}
   hud();
   if(banner){const s=banner.length>14?46:76;text(banner.toUpperCase(),480,214,s,'#e8a21c')}
   if(ultT>0&&ultF&&ULT[ultF.c.id]){const k=Math.max(0,Math.min(1,ultT/10,(44-ultT)/5)),col=(ultF.ub?UB[ultF.ub.k].c:'255,200,80');
@@ -2755,7 +2755,7 @@ paint();
 /* ---------- menu principal, opções e comandos ---------- */
 function saveOpt(){try{localStorage.setItem('arena-opcoes',JSON.stringify({s:soundOn,v:vol,b:blood,d:diff,k:shakeOn,g3:D3,g3u:D3U}))}catch(_){}}
 try{const o=JSON.parse(localStorage.getItem('arena-opcoes')||'null');
-  if(o){soundOn=o.s!==false;blood=o.b!==false;shakeOn=o.k!==false;D3=o.g3!==false;D3U=!!o.g3u;if([0,1,2].includes(o.d))diff=o.d;const v=+o.v;if(v>=0&&v<=1)vol=v}}catch(_){}
+  if(o){soundOn=o.s!==false;blood=o.b!==false;shakeOn=o.k!==false;D3U=!!o.g3u;D3=D3U?o.g3!==false:true;if([0,1,2].includes(o.d))diff=o.d;const v=+o.v;if(v>=0&&v<=1)vol=v}}catch(_){}
 function setBlood(on){blood=on;if(!blood){stains=[];sparks=sparks.filter(s=>!s.blood)}syncOpt();saveOpt()}
 function syncOpt(){
   const on=(el,v)=>{$(el).setAttribute('aria-pressed',v);if(el[1]==='o')$(el).textContent=v?'Ligado':'Desligado'};
