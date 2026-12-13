@@ -1,0 +1,3 @@
+# Endereço do version.json publicado (https). Exemplo:
+# https://SEU-USUARIO.github.io/mythclash/version.json
+# Deixe sem endereço para desligar as atualizações automáticas.

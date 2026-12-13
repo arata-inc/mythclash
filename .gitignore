@@ -1,0 +1,12 @@
+# NUNCA publicar a chave privada do criador
+Painel-do-Criador.html
+keys.json
+*.token
+*.pem
+# builds
+*.exe
+*.apk
+android/build/
+android/app/build/
+android/.gradle/
+.idea/
