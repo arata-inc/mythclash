@@ -1,13 +1,12 @@
 {
- "version": "3.5",
+ "version": "3.6",
  "file": "jogo.html",
- "sha256": "340dd0a88d20f9d43e1a10267ba47ad21a1b94aa15a147083ce73578b10c70c6",
+ "sha256": "85a0bcf411bfa7440e7de1a82206c92e0625549990670b6b9070d98d89a9d201",
  "notes": [
-  "Perfil e amigos",
-  "Perfil com foto, banner, nome, ID e título; escolha a sua foto e a cor ou imagem do banner",
-  "Sistema de amigos: pedidos por ID, lista com estado online, ver o perfil do amigo e convidá-lo para jogar online",
-  "Napoleão com sabre e mosquete",
-  "Partida rápida: emparelhamento aleatório online com outro jogador à procura",
-  "Atualização automática no Windows"
+  "Visual 2.5D mais realista",
+  "Câmara com perspetiva: aproxima-se da luta e acompanha os dois lutadores",
+  "Luz e contraluz nos lutadores, sombras projetadas no chão e reflexos",
+  "Chão em perspetiva, partículas de poeira à frente e vinheta mais cuidada",
+  "Opção Gráficos 3D nas configurações; desliga-se sozinho em aparelhos lentos"
  ]
 }
