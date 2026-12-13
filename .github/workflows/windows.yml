@@ -1,7 +1,7 @@
 name: Gerar programa Windows
 on:
   push:
-    paths: ['windows-app/**', 'index.html']
+    paths: ['windows-app/**', 'jogo.html']
   workflow_dispatch:
 jobs:
   build:
@@ -12,7 +12,7 @@ jobs:
         with:
           go-version: '1.22'
       - name: Copiar o jogo para o programa
-        run: cp index.html windows-app/jogo.html
+        run: cp jogo.html windows-app/jogo.html
       - name: Testar e compilar
         working-directory: windows-app
         run: |

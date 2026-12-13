@@ -1,7 +1,7 @@
 name: Gerar APK
 on:
   push:
-    paths: ['android/**', 'index.html']
+    paths: ['android/**', 'jogo.html']
   workflow_dispatch:
 jobs:
   build:
@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Copiar o jogo para o projeto Android
-        run: cp index.html android/app/src/main/assets/index.html
+        run: cp jogo.html android/app/src/main/assets/index.html
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
