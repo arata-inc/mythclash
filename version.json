@@ -1,6 +1,6 @@
 {
- "version": "3.7",
+ "version": "3.8",
  "file": "jogo.html",
- "sha256": "3758a3f02e940b0f04b2e9da4f20dac3720a4947d8a6eb0f651d3ee83bdb0a71",
- "notes": "Corpos mais realistas: músculos, mãos com dedos, pés e botas, tronco com peitorais. Sombreado anterior removido."
+ "sha256": "a72ea17eaa157dc7371909c42f429425efd0171c3977b46884ccae357f65cbdc",
+ "notes": "Mais detalhes nos lutadores: rostos, músculos, botas, cintos e roupas."
 }
