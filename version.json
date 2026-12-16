@@ -1,6 +1,6 @@
 {
- "version": "3.9",
+ "version": "4.0",
  "file": "jogo.html",
- "sha256": "a5dc44fc32bb1b5c8930e3420abc261f07566775cf8f9801d0bf380e1b734dc7",
- "notes": "Modelo anatómico masculino: cabeça em proporção realista, postura de guarda e tronco definido."
+ "sha256": "45bb94907c838f43169224fd488789a6f4b32549a67148c3a6c686909b97ae29",
+ "notes": "Animações realistas: postura de guarda, andar, salto, defesa, golpes com peso; cabeças proporcionais em todos."
 }
