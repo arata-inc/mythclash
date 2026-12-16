@@ -1,12 +1,6 @@
 {
- "version": "3.6",
+ "version": "3.7",
  "file": "jogo.html",
- "sha256": "39f65fd8137f00b2363871b9c55b55913c71140498471a31374327bc31a0d118",
- "notes": [
-  "Visual 2.5D mais realista",
-  "Câmara com perspetiva: aproxima-se da luta e acompanha os dois lutadores",
-  "Luz e contraluz nos lutadores, sombras projetadas no chão e reflexos",
-  "Chão em perspetiva, partículas de poeira à frente e vinheta mais cuidada",
-  "Opção Gráficos 3D nas configurações; desliga-se sozinho em aparelhos lentos"
- ]
+ "sha256": "db8dc4d7aa9ecc560402ea1ffb0734ea4cfa62932f63ed07d9c4ff7ca96c133e",
+ "notes": "Lutadores mais realistas: relevo, músculos com luz e sombra, textura de pele/tecido/metal e opção \"Personagens realistas\"."
 }
