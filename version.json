@@ -1,6 +1,6 @@
 {
- "version": "3.8",
+ "version": "3.9",
  "file": "jogo.html",
- "sha256": "a72ea17eaa157dc7371909c42f429425efd0171c3977b46884ccae357f65cbdc",
- "notes": "Mais detalhes nos lutadores: rostos, músculos, botas, cintos e roupas."
+ "sha256": "a5dc44fc32bb1b5c8930e3420abc261f07566775cf8f9801d0bf380e1b734dc7",
+ "notes": "Modelo anatómico masculino: cabeça em proporção realista, postura de guarda e tronco definido."
 }
