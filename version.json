@@ -1,6 +1,6 @@
 {
- "version": "4.0",
+ "version": "4.1",
  "file": "jogo.html",
- "sha256": "45bb94907c838f43169224fd488789a6f4b32549a67148c3a6c686909b97ae29",
- "notes": "Animações realistas: postura de guarda, andar, salto, defesa, golpes com peso; cabeças proporcionais em todos."
+ "sha256": "df6740ccf16e2d047c7cb96138e5e11fed9e925355dfabb0cfde8fdb354700de",
+ "notes": "Personagens femininas mais femininas: silhueta, rosto e movimento."
 }
