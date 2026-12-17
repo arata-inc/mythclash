@@ -1,6 +1,6 @@
 {
  "version": "4.4",
  "file": "jogo.html",
- "sha256": "5653624802bdbe61da4685815ea2fd4c90c2b67753b63667da290512fc31b33f",
- "notes": "Modo Treino, barra de cooldown, 7 novos lutadores (Joana d'Arc, Berserker, Musashi, Anansi, Cleópatra, Leónidas, Quetzalcóatl) e opção Gráficos 3D removida."
+ "sha256": "95a39035771f23ae10762d05cf0c920831b33d196850dcb4387522f5f831c0a9",
+ "notes": "Modo Treino, cooldown, 7 novos lutadores, agarrão, esquiva, estatísticas, modos Sobrevivência/Torneio/Diário e perigos de cenário."
 }
