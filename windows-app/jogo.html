@@ -961,6 +961,7 @@ SKINS.dracula.push(SPV('Conde Bengala','draculaCane','r',FLR(4),'cane',{arm:'#f4
 SKINS.wolf.push(SPV('Renahomem','wolfRena','r',FLR(3),'renaH',{skin:'#8a5a38',arm:'#8a5a38',fore:'#74482c',chest:'#9a6840',thigh:'#6a4228',shin:'#74482c'},{'#6b5446':'#8a5a38','#4a3a30':'#5c3720','#58443a':'#74482c','#7a6152':'#9a6840','#4a3c34':'#6a4228'}));
 SKINS.silbon.push(SPV('El Silbón Clima de Festas','silbonFest','r',FLR(2),'festS',{arm:'#7a1f26',chest:'#7a1f26',fore:'#cfc7b4',waist:'#2a1c12',thigh:'#3a2c22',boot:'#2a1c12'},{}));
 SKINS.robin.push(SPV('Elfo Hood','robinElf','r',FLR(1),'elfR',{chest:'#2f8a3a',arm:'#2f8a3a',fore:'#c1272d',waist:'#5a3a22'},{'#264a20':'#2f8a3a','#2d5326':'#c1272d'}));
+SKINS.napoleon.push(SPV('Napoleão Ciborgue','napoCy','e','Vença a Torre com o Napoleão.','napoCy',{skin:'#e0b394',arm:'#15171e',fore:'#8d98a8',chest:'#15171e',waist:'#0f1014',thigh:'#1c202a',shin:'#2a2f3a',boot:'#0f1014'},{'#1f3a78':'#15171e','#243f80':'#15171e'}));
 SKINS.monster.push(SPV('Victor Frankenstein','monsterVictor','r','Modo Chefe: derrote o Minotauro.','victor',{skin:'#e0bc9e',arm:'#2c2530',fore:'#2c2530',chest:'#2c2530',waist:'#4a3524',thigh:'#3a3440',shin:'#3a3440',boot:'#17130f'},{}));
 SKINS.wukong.push(SPV('Wukong Destinado','wukongD','m','Ganhe 20 partidas seguidas na Partida rápida online.','wukongD',{skin:'#17131a',arm:'#1c1a20',fore:'#c9a24a',chest:'#1c1a20',waist:'#c9a24a',thigh:'#1c1a20',shin:'#2a2326',boot:'#c9a24a'},{}));
 const SK_UK={};for(const id in SKINS)SKINS[id].forEach(x=>{if(x.uk)SK_UK[x.uk]=x});
@@ -1009,6 +1010,9 @@ function skHead(g,id,x,y,t,L){
   else if(f==='elfR'){elfHat(g,x,y,GRN);poly(g,[[x-17,y+4],[x-34,y-6],[x-16,y-5]],tone(L.skin,0))}
   else if(f==='nutF')shako(g,x,y,'#b3202a','#f4f4ee',1);
   else if(f==='nutM'){shako(g,x,y,'#2e7d3a','#d6262c',1);disc(g,x-6,y-17,2.6,tone('#2f8a3a',0));disc(g,x+5,y-18,2.4,tone('#d6262c',0))}
+  else if(f==='napoCy'){g.save();g.shadowColor='#37e8ff';g.shadowBlur=9;line(g,[[x-25,y-5],[x-13,y-11],[x+13,y-11],[x+26,y-5]],2.4,'#37e8ff');disc(g,x+13,y-13,3.6,'#ff3fa8');disc(g,x+13,y-13,1.6,'#fff0fa');
+    poly(g,[[x+1,y-5],[x+17,y-6],[x+17,y],[x+2,y+1]],'rgba(55,232,255,.78)');g.restore();line(g,[[x+3,y-2.6],[x+16,y-3.4]],1,'#ffffff');
+    poly(g,[[x-8,y+1],[x-1,y+0],[x-2,y+10],[x-9,y+9]],tone('#8d98a8',0));disc(g,x-5,y+4,1.5,'#ff3fa8');line(g,[[x-1,y+5],[x+4,y+9]],1.2,tone('#8d98a8',0))}
   else if(f==='victor'){poly(g,[[x-14,y-6],[x-12,y-21],[x+4,y-25],[x+15,y-13],[x+5,y-16],[x-3,y-9]],tone('#4a2c18',0));poly(g,[[x-6,y-20],[x-19,y-8],[x-21,y+16],[x-10,y+12],[x-4,y]],tone('#4a2c18',0));
     line(g,[[x-2,y-12],[x+12,y-9]],2.6,tone(L.skin,0));line(g,[[x,y+2],[x+7,y+12]],2.6,tone(L.skin,0));
     g.strokeStyle=tone('#c9a64a',0);g.lineWidth=1.3;g.beginPath();g.arc(x+8,y-4,4.6,0,7);g.stroke();line(g,[[x+3.4,y-4],[x-9,y-6]],1.3,tone('#c9a64a',0))}
@@ -1032,6 +1036,9 @@ function skBody(g,id,hip,chest,sf,sb,t){
   else if(f==='elfW'||f==='elfR'){line(g,[add(chest,-10,-8),add(chest,12,-10)],8,tone(FUR,0));line(g,[add(hip,-16,8),add(hip,18,8)],6,tone(FUR,0));bellDisc(g,hip[0]+14,hip[1]+3,3.2)}
   else if(f==='nutF'||f==='nutM'){const a=f==='nutF'?'#f1ece0':'#d9b43c';line(g,[add(chest,8,-10),add(hip,-8,4)],5,tone(a,0));line(g,[add(chest,-10,-10),add(hip,10,4)],5,tone(a,0));disc(g,...sf,8,tone('#d9b43c',0));disc(g,...sb,8,tone('#d9b43c',0));for(const q of [sf,sb])for(let i=-2;i<=2;i++)line(g,[add(q,i*3,4),add(q,i*3,13)],1.6,tone('#d9b43c',0))}
   else if(f==='cane'){for(const k of [.2,.45,.7]){const q=mix(chest,hip,k);line(g,[add(q,-12,-3),add(q,12,3)],4,tone(FUR,0))}}
+  else if(f==='napoCy'){g.save();g.shadowColor='#37e8ff';g.shadowBlur=7;line(g,[add(chest,-7,-12),add(chest,11,-10)],2.4,'#37e8ff');line(g,[add(chest,5,-8),add(hip,5,-2)],1.6,'#37e8ff');line(g,[add(chest,-6,-2),add(chest,-1,4),add(hip,-5,-4)],1.2,'#ff3fa8');line(g,[add(hip,-18,-3),add(hip,18,-3)],2.6,'#37e8ff');g.restore();
+    for(const dx of [-12,-4,4,12])disc(g,hip[0]+dx,hip[1]-3,1.3,'#ff3fa8');for(const q of [add(chest,-9,-8),add(chest,10,-8)]){disc(g,q[0],q[1],4.4,tone('#8d98a8',0));disc(g,q[0],q[1],1.8,'#37e8ff')}
+    line(g,[add(chest,0,2),add(chest,0,10)],5,tone('#2a2f3a',0));line(g,[add(chest,-6,5),add(chest,6,5)],1.4,'#37e8ff')}
   else if(f==='victor'){poly(g,[add(hip,-17,-4),add(hip,15,-4),add(hip,19,10),add(hip,10+w*.4,44),add(hip,-2,36),add(hip,-14+w*.4,46),add(hip,-20,10)],tone('#2c2530',0));
     line(g,[add(chest,6,-5),add(hip,6,0)],9,tone('#6a2a2a',0));for(const k of [.25,.5,.75]){const q=mix(add(chest,6,-5),add(hip,6,0),k);disc(g,q[0],q[1],1.5,tone('#c9a64a',0))}
     poly(g,[add(chest,3,-15),add(chest,14,-10),add(chest,12,-1),add(chest,3,-5)],tone('#f1ece0',0));line(g,[add(chest,-6,-10),add(chest,12,-14)],4,tone('#f1ece0',0))}
@@ -1570,7 +1577,16 @@ function drawFighter(g,c,p){
       line(g,[[16,0],[92,0]],2,tone('#ff6a70',0));
       for(const x of [34,58,82]){const q=(t*1.3+x)%26;disc(g,x-q*.25,6+q,2.4*(1-q/34),'#b00010')}}
     if(id==='thor'){line(g,[[-14,0],[44,0]],7,tone('#6a4422',0));poly(g,[[40,-20],[66,-20],[66,20],[40,20]],tone('#8d97a4',0));line(g,[[45,-14],[45,14]],3,tone('#cfd8e2',0));disc(g,-16,0,4,tone('#c99c36',0))}
-    if(id==='napoleon'&&p.gun){
+    if(id==='napoleon'&&p.gun&&SKFX==='napoCy'){
+      const fl=p.atk&&p.atk.type!=='special'&&p.at>=p.atk.start&&p.at<p.atk.start+6;g.translate(-34,0);
+      poly(g,[[-40,8],[-36,-11],[-6,-13],[44,-11],[96,-9],[98,6],[44,10],[-4,11]],tone('#20242e',0));
+      poly(g,[[8,-19],[62,-19],[68,-11],[4,-11]],tone('#323948',0));disc(g,34,-19,4,tone('#8d98a8',0));disc(g,34,-19,2,'#37e8ff');
+      g.save();g.shadowColor='#37e8ff';g.shadowBlur=8;line(g,[[-30,-6],[92,-5]],1.8,'#37e8ff');g.restore();line(g,[[-28,4],[90,5]],1.6,'#ff3fa8');
+      for(const bx of [10,30,50,70])line(g,[[bx,-9],[bx,8]],1.2,tone('#3a4150',0));
+      poly(g,[[-8,10],[8,10],[4,26],[-7,24]],tone('#15171e',0));poly(g,[[24,10],[40,10],[36,20],[26,20]],tone('#15171e',0));
+      poly(g,[[96,-13],[120,-11],[128,-1],[120,9],[96,11]],tone('#3a4150',0));disc(g,118,-1,6,tone('#15171e',0));disc(g,118,-1,3.2,'#37e8ff');
+      if(fl){g.shadowColor='#37e8ff';g.shadowBlur=20;poly(g,[[124,-1],[144,-13],[138,-1],[158,0],[138,3],[144,15]],'#8ff3ff');disc(g,126,-1,8,'#ffffff');g.shadowBlur=0}
+    }else if(id==='napoleon'&&p.gun){
       const fl=p.atk&&p.atk.type!=='special'&&p.at>=p.atk.start&&p.at<p.atk.start+6;g.translate(-34,0);
       poly(g,[[-42,7],[-38,-9],[-10,-6],[-8,6]],tone('#6a3e1c',0));line(g,[[-40,-6],[-12,-4]],1.6,tone('#8a5a2c',0));
       line(g,[[-10,-1],[98,-1]],5.4,tone('#5b6168',0));line(g,[[-8,-3],[96,-3]],1.4,tone('#aeb5be',0));
@@ -1578,6 +1594,10 @@ function drawFighter(g,c,p){
       poly(g,[[-12,-8],[2,-8],[4,3],[-10,5]],tone('#a8802e',0));poly(g,[[-6,-8],[-1,-16],[2,-8]],tone('#3a3a40',0));line(g,[[-4,5],[-4,13]],1.8,tone('#3a3a40',0));
       poly(g,[[98,-2],[126,-1],[98,1.4]],tone('#d4dae2',0));
       if(fl){g.shadowColor='#ffb040';g.shadowBlur=16;poly(g,[[100,-1],[118,-12],[114,-1],[130,0],[114,3],[118,14]],'#ffd870');disc(g,102,-1,7,'#fff2b0');g.shadowBlur=0}
+    }else if(id==='napoleon'&&SKFX==='napoCy'){
+      g.shadowColor='#37e8ff';g.shadowBlur=10;poly(g,[[-14,-7],[12,-8],[15,8],[-14,7]],tone('#8d98a8',0));line(g,[[-12,-3.5],[11,-3.5]],1.4,'#37e8ff');line(g,[[-12,3.5],[11,3.5]],1.4,'#ff3fa8');
+      for(const [oy,k] of [[-5,1],[5,-1]]){poly(g,[[15,oy-3],[48,oy-3.4+k*.4],[84,oy-5+k*1.5],[106,oy-9+k*5],[86,oy-2+k*2],[48,oy+1.6],[15,oy+3]],tone('#dfe7f0',0));line(g,[[17,oy],[52,oy-.6],[90,oy-3+k*3]],1.1,'#37e8ff')}
+      g.shadowBlur=0
     }else if(id==='napoleon'){
       line(g,[[-16,0],[10,0]],6,tone('#4a2c16',0));line(g,[[11,-13],[11,9]],5,tone('#c99c36',0));line(g,[[11,9],[-1,15],[-15,9]],3.2,tone('#c99c36',0));disc(g,-18,0,4.2,tone('#c99c36',0));
       poly(g,[[13,-4.4],[30,-4.8],[48,-6.3],[66,-8.7],[80,-10.9],[93,-12.4],[90,-9],[80,-5.7],[66,-1.7],[48,1.7],[30,3.8],[13,4.4]],tone('#dfe7f0',0));
@@ -2599,7 +2619,7 @@ function update(){
       if(!net.on&&mode==='torre'){
         if(w===1){banner='Derrota!';$('#again').textContent='Tentar de novo'}
         else if(floor<7){banner='Andar vencido!';$('#again').textContent='Próximo andar'}
-        else{banner='Campeão da Torre!';$('#again').textContent='Nova torre';unlocked=true;try{localStorage.setItem('arena-segredo','1')}catch(_){}}
+        else{banner='Campeão da Torre!';if(F[0].c.id==='napoleon')awardSkin('napoCy');$('#again').textContent='Nova torre';unlocked=true;try{localStorage.setItem('arena-segredo','1')}catch(_){}}
       }
       if(!net.on&&mode==='natal'){
         const sq=NAT[nIdx];
@@ -4121,6 +4141,8 @@ Object.assign(EN,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Feat
 Object.assign(EN,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Viking king with an axe. The less health he has, the more damage he deals. Special: charge.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Spear and shield. Blocks almost all damage. Special: throws his shield, stuns and runs the rival down.'});Object.assign(ES,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Rey vikingo con hacha. Cuanta menos vida tiene, más daño causa. Especial: embestida.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Lanza y escudo. Bloquea casi todo el daño. Especial: lanza su escudo, aturde y arrolla al rival.'});
 Object.assign(EN,{'Não':'No','Bastão Estendido':'Extended Staff','Pesagem do Coração':'Weighing of the Heart','Raio do Olimpo':'Olympian Thunderbolt','Martelo Trovejante':'Thunder Hammer','Golpe de Titã':'Titan\'s Blow','Esmagamento Demoníaco':'Demonic Crush','Punho Monstruoso':'Monstrous Fist','Investida do Labirinto':'Labyrinth Charge','Sede de Sangue':'Thirst for Blood','Floresta de Estacas':'Forest of Stakes','Garras da Lua':'Claws of the Moon','Maldição das Ligaduras':'Curse of the Bandages','Olhar de Pedra':'Stone Gaze','Raízes do Pântano':'Swamp Roots','Casulo de Teia':'Web Cocoon','Correntes do Krampus':'Krampus\' Chains','Presente Explosivo':'Explosive Gift','A Ceifa':'The Reaping','Chamas do Submundo':'Flames of the Underworld','Gungnir':'Gungnir','Mil Ilusões':'Thousand Illusions','Lança de Valhalla':'Spear of Valhalla','Luz Divina':'Divine Light','Excalibur':'Excalibur','Lâmina da Guerreira':'Warrior\'s Blade','Corte Único':'Single Cut','Flecha Certeira':'True Arrow','Corte Gordiano':'Gordian Cut','Canhão Imperial':'Imperial Cannon','Assobio Final':'Final Whistle','Carga da Lança':'Lance Charge','Sopro do Dragão Emplumado':'Feathered Dragon\'s Breath','Fogo da Quimera':'Chimera Fire','Machado de Ragnar':'Ragnar\'s Axe','Muralha Esmagadora':'Crushing Wall','Picada da Áspide':'Asp\'s Bite','Esmagamento':'Crush','FINALIZADOR':'FINISHER','Finalizadores':'Finishers','Só no último':'Last round only','Sempre':'Always'});Object.assign(ES,{'Não':'No','Bastão Estendido':'Bastón Extendido','Pesagem do Coração':'Pesaje del Corazón','Raio do Olimpo':'Rayo del Olimpo','Martelo Trovejante':'Martillo Atronador','Golpe de Titã':'Golpe de Titán','Esmagamento Demoníaco':'Aplastamiento Demoníaco','Punho Monstruoso':'Puño Monstruoso','Investida do Labirinto':'Embestida del Laberinto','Sede de Sangue':'Sed de Sangre','Floresta de Estacas':'Bosque de Estacas','Garras da Lua':'Garras de la Luna','Maldição das Ligaduras':'Maldición de las Vendas','Olhar de Pedra':'Mirada de Piedra','Raízes do Pântano':'Raíces del Pantano','Casulo de Teia':'Capullo de Telaraña','Correntes do Krampus':'Cadenas del Krampus','Presente Explosivo':'Regalo Explosivo','A Ceifa':'La Siega','Chamas do Submundo':'Llamas del Inframundo','Gungnir':'Gungnir','Mil Ilusões':'Mil Ilusiones','Lança de Valhalla':'Lanza del Valhalla','Luz Divina':'Luz Divina','Excalibur':'Excalibur','Lâmina da Guerreira':'Hoja de la Guerrera','Corte Único':'Corte Único','Flecha Certeira':'Flecha Certera','Corte Gordiano':'Corte Gordiano','Canhão Imperial':'Cañón Imperial','Assobio Final':'Silbido Final','Carga da Lança':'Carga de la Lanza','Sopro do Dragão Emplumado':'Aliento del Dragón Emplumado','Fogo da Quimera':'Fuego de la Quimera','Machado de Ragnar':'Hacha de Ragnar','Muralha Esmagadora':'Muralla Aplastante','Picada da Áspide':'Picadura del Áspid','Esmagamento':'Aplastamiento','FINALIZADOR':'FINALIZADOR','Finalizadores':'Finalizadores','Só no último':'Solo el último','Sempre':'Siempre'});
 Object.assign(EN,{'Espada e estandarte. Especial: ergue a espada e faz cair cruzes do céu.':'Sword and banner. Special: raises her sword and calls crosses down from the sky.'});Object.assign(ES,{'Espada e estandarte. Especial: ergue a espada e faz cair cruzes do céu.':'Espada y estandarte. Especial: alza la espada y hace caer cruces del cielo.'});
+Object.assign(EN,{'Napoleão Ciborgue':'Cyborg Napoleon','Vença a Torre com o Napoleão.':'Beat the Tower with Napoleon.'});
+Object.assign(ES,{'Napoleão Ciborgue':'Napoleón Cíborg','Vença a Torre com o Napoleão.':'Supera la Torre con Napoleón.'});
 Object.assign(EN,{'Victor Frankenstein':'Victor Frankenstein','Wukong Destinado':'Destined Wukong','Modo Chefe: derrote o Minotauro.':'Boss Mode: defeat the Minotaur.','Ganhe 20 partidas seguidas na Partida rápida online.':'Win 20 matches in a row in online Quick match.'});
 Object.assign(ES,{'Wukong Destinado':'Wukong Destinado','Modo Chefe: derrote o Minotauro.':'Modo Jefe: derrota al Minotauro.','Ganhe 20 partidas seguidas na Partida rápida online.':'Gana 20 partidas seguidas en la Partida rápida en línea.'});
 Object.assign(EN,{'Olimpo':'Olympus','Coliseu':'Colosseum','Pirâmides':'Pyramids','Bambuzal':'Bamboo Grove','Fiorde Viking':'Viking Fjord','Selva':'Jungle','Caverna de Cristais':'Crystal Cave','Ruínas Astecas':'Aztec Ruins','Porto Pirata':'Pirate Harbor','Lua':'Moon','Escolha o cenário':'Choose your stage','Aleatório':'Random','Confirmar':'Confirm','Cancelar':'Cancel','Cenário:':'Stage:','Escolher cenário':'Choose stage'});Object.assign(ES,{'Olimpo':'Olimpo','Coliseu':'Coliseo','Pirâmides':'Pirámides','Bambuzal':'Bambuzal','Fiorde Viking':'Fiordo Vikingo','Selva':'Selva','Caverna de Cristais':'Cueva de Cristales','Ruínas Astecas':'Ruinas Aztecas','Porto Pirata':'Puerto Pirata','Lua':'Luna','Escolha o cenário':'Elige el escenario','Aleatório':'Aleatorio','Confirmar':'Confirmar','Cancelar':'Cancelar','Cenário:':'Escenario:','Escolher cenário':'Elegir escenario'});
