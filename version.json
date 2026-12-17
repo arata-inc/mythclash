@@ -1,6 +1,6 @@
 {
  "version": "4.4",
  "file": "jogo.html",
- "sha256": "1a0333afa63ae99adb67fb8be3d22e941f8f95ae81c0a12b5300718090e831a3",
- "notes": "Modo Treino, barra de cooldown, mosquete do Napoleão mais lento e opção Gráficos 3D removida."
+ "sha256": "5653624802bdbe61da4685815ea2fd4c90c2b67753b63667da290512fc31b33f",
+ "notes": "Modo Treino, barra de cooldown, 7 novos lutadores (Joana d'Arc, Berserker, Musashi, Anansi, Cleópatra, Leónidas, Quetzalcóatl) e opção Gráficos 3D removida."
 }
