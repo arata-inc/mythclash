@@ -1,6 +1,6 @@
 {
- "version": "4.2",
+ "version": "4.3",
  "file": "jogo.html",
- "sha256": "ca6a20130527605dbf300e9eba5a211a7b946dcb5b4ab18be7e524dabade4c1a",
- "notes": "Novo estilo de arte: sombras em blocos, contorno de tinta e cores com sombras arroxeadas."
+ "sha256": "10ea8af977641d70b570ba5978795fce9867207fde09d8cccd527c581ffb7851",
+ "notes": "Cores do menu: menu inicial em preto e branco e temas personalizáveis nas Configurações."
 }
