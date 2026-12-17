@@ -1261,7 +1261,7 @@ function drawFighter(g,c,p){
   petrified=!!p.stone;RC=skinRC(c.id,p.skin||0);SKFX=RC&&RC.fx||'';petIce=!!p.ice;
   const{j,ext,kind,t,st,wa}=pose(p,c.id),L=(RC&&RC.look)?Object.assign({},LOOK[c.id],RC.look):LOOK[c.id],id=c.id,{hip,chest}=j;
   const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:1,fl=FEM?.8:id==='thor'?1.14:1,TH=id==='thor';
-  const sf=FEM?add(chest,7,-7):add(chest,10,-9),sb=FEM?add(chest,-8,-9):add(chest,-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
+  const sf=FEM?add(chest,7,-4):add(chest,10,-9),sb=FEM?add(chest,-8,-6):add(chest,-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
   const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex,mk=MUSC.includes(id)?(TH?1.3:1.14):1;
     muscle(g,s,e,10.5*fm*mk,10.8*fm*mk,6.4*fm*mk,d(L.arm),.36);disc(g,s[0]+1,s[1]-1,10.2*fm,tone(d(L.arm),.12));muscle(g,e,h,7*fm*mk,8*fm*mk,4*fm,d(L.fore),.24);mdef(g,s,e,3,.2,.72,d(L.arm),-.42);mdef(g,s,e,-4,.1,.35,d(L.arm),.25);mdef(g,e,h,2.5,.18,.78,d(L.fore),-.4);mdef(g,e,h,-3,.1,.5,d(L.fore),.22);disc(g,e[0],e[1],3.2*fm,tone(d(L.arm),.1));if(mk>1)muscArm(g,s,e,h,d(L.arm),d(L.fore));
     if(L.fore!==L.arm)line(g,[mix(e,h,.82),mix(e,h,.7)],12,tone(d(L.fore),.35));
@@ -1318,7 +1318,8 @@ function drawFighter(g,c,p){
   g.quadraticCurveTo(...P(l+8,28),...P(l-18,22));g.quadraticCurveTo(...P(l*.35,10),...P(-6,15));g.closePath()}g.fill();}
   if(FEM){const bc=P(l-12,17);g.fillStyle='rgba(255,235,215,.16)';g.beginPath();g.ellipse(bc[0]+1,bc[1]-2,3.6,2.8,-.5,0,7);g.fill();
     line(g,[P(l-24,20),P(l-19,12)],1.3,'rgba(0,0,0,.28)');line(g,[P(l*.42,-6),P(l*.4,5)],1,'rgba(0,0,0,.18)')}
-  muscle(g,P(l+12,0),add(j.head,-3,10),FEM?6.5:10.5,FEM?5.5:9,FEM?5:8.5,L.skin,.5);
+  if(FEM)j.head=add(j.head,1,-5);
+  muscle(g,P(l+10,-1),add(j.head,-3,11),FEM?5.4:10.5,FEM?4.4:9,FEM?4.6:8.5,L.skin,.5);if(FEM)line(g,[P(l+4,-6),add(j.head,-6,12)],1,tone(L.skin,-.3));
   const dark=tone(L.chest,-.55);
   {const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),A=hx(L.chest),B=hx(L.skin),bare=!FEM&&Math.abs(A[0]-B[0])+Math.abs(A[1]-B[1])+Math.abs(A[2]-B[2])<60;
    if(bare){const sh='rgba(30,10,8,.30)',hl='rgba(255,235,215,.16)';
