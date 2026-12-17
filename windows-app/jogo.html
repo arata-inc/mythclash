@@ -569,7 +569,7 @@ const CHARS=[
  {id:'mnT',name:'Minion Tanque',desc:'Golem de embalagens, lento e pesado. Especial: pancada que empurra.',speed:2.4,power:1.3,reach:128,size:1.15,hp:190,boss:true,play:true,mini:'t'},
  {id:'obsidian',name:'Caga Tió, Forma de Madeira Suprema',desc:'O Caga Tió na forma suprema de madeira: imortal, e cada pancada da vareta mata. Só para Owner, Admin e Criador. Especial: pancada esmagadora.',speed:4.1,power:1,reach:112,size:1.1,hp:100,boss:true,play:true,obs:true},
  {id:'tio',name:'Caga Tió',desc:'O tronco de Natal com barretina. Especial: rolo de madeira.',speed:2.2,power:1.25,reach:100,size:1.1,hp:200,boss:true,play:true,tio:true},
- {id:'joan',name:'Joana d\'Arc',desc:'Espada e estandarte. Especial: golpe de luz que a cura um pouco.',speed:4.6,power:1,reach:106},
+ {id:'joan',name:'Joana d\'Arc',desc:'Espada e estandarte. Especial: ergue a espada e faz cair cruzes do céu.',speed:4.6,power:1,reach:106},
  {id:'berserker',name:'Ragnar Lodbrok',desc:'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.',speed:4.5,power:1.05,reach:100},
  {id:'musashi',name:'Miyamoto Musashi',desc:'Duas espadas. Ao bloquear, contra-ataca e atordoa. Especial: corte relâmpago.',speed:4.8,power:1.02,reach:118},
  {id:'anansi',name:'Anansi, a Aranha',desc:'Trapaceiro com bastão. Especial: teia que prende o rival.',speed:4.9,power:.95,reach:96},
@@ -918,7 +918,7 @@ function pose(p,id){
   if(kind==='sweep'){const e=Math.max(0,ext);
     set({hip:[-10,-42],chest:[0,-82],head:[8,-116],bk:[-36,-34],bf:[-26,-2],fk:mix([24,-34],[40,-24],e),ff:mix([34,-2],[100,-8],e),fe:[28,-66],fh:[40,-90],be:[-30,-52],bh:[-34,-8]})}
   if(kind==='dive')set({hip:[-6,-84],chest:[-26,-122],head:[-30,-157],fk:[30,-52],ff:[68,-10],bk:[-4,-46],bf:[-40,-56],fe:[-4,-106],fh:[-32,-96],be:[-48,-126],bh:[-60,-150]});
-  if(kind==='special')to({chest:[14,-126],head:[18,-160],fe:[46,-118],fh:[76,-122],be:[20,-106],bh:[62,-110]},ext<0?ext:Math.min(1,ext*1.2));
+  if(kind==='special')to(id==='joan'?{chest:[8,-128],head:[8,-162],fe:[26,-158],fh:[28,-208],be:[16,-108],bh:[40,-122]}:{chest:[14,-126],head:[18,-160],fe:[46,-118],fh:[76,-122],be:[20,-106],bh:[62,-110]},ext<0?ext:Math.min(1,ext*1.2));
   if(id==='silbon'&&p.gp>0){j.fh=add(j.fh,0,-80*p.gp);j.fe=add(j.fe,0,-44*p.gp);j.bh=add(j.bh,0,-76*p.gp);j.be=add(j.be,0,-44*p.gp)}
   bodyAnim(j,st,kind,ext,t,id);
   if(FEMS.includes(id)&&st!=='ko'&&st!=='jump'&&st!=='hit'){const w=Math.sin(t/(st==='walk'?6:20))*(st==='walk'?2.4:1.6);j.hip=[j.hip[0]+w,j.hip[1]];j.chest=[j.chest[0]-w*.7,j.chest[1]];j.head=[j.head[0]-w*.4,j.head[1]]}
@@ -1391,7 +1391,7 @@ function drawFighter(g,c,p){
   if(wa!==null){const PW=POLE[id];HBa=wa;HB=[j.fh[0]-Math.cos(wa)*PW.grip,j.fh[1]-Math.sin(wa)*PW.grip]}
   else if(false){
     const rest=-1.15,alvo=kind==='light2'?-1.9:.25;let sa=kind&&kind!=='light3'&&kind!=='special'?rest+(alvo-rest)*ext:rest;
-    if(kind==='dive')sa=-2.4;if(kind==='sweep')sa=.25;if(st==='block')sa=-1.55;
+    if(kind==='dive')sa=-2.4;if(kind==='sweep')sa=.25;if(st==='block')sa=-1.55;if(id==='joan'&&kind==='special')sa=-1.57;
     const off=({oni:12,minotaur:12,hercules:12,thor:10,mulan:15})[id];HBa=sa;HB=[j.fh[0]-Math.cos(sa)*off,j.fh[1]-Math.sin(sa)*off]}
   arm(sb,j.be,HB||HQ,true,(id==='alexander'||id==='leonidas')?false:HB!==null||NM);
   if(id!=='anansi'){leg(hb,j.bk,j.bf,true);
@@ -1509,7 +1509,7 @@ function drawFighter(g,c,p){
     const rest=id==='zeus'?-1.35:-1.15;
     const alvo=kind==='light2'?-1.9:.25;
     let a=kind&&kind!=='light3'&&kind!=='special'?rest+(alvo-rest)*ext:rest;
-    if(kind==='dive')a=-2.4;if(kind==='sweep')a=.25;if(st==='block')a=-1.55;if(id==='napoleon'&&kind==='special')a=-.04;
+    if(kind==='dive')a=-2.4;if(kind==='sweep')a=.25;if(st==='block')a=-1.55;if(id==='napoleon'&&kind==='special')a=-.04;if(id==='joan'&&kind==='special')a=-1.57;
     {const fa=Math.atan2(h[1]-j.fe[1],h[0]-j.fe[0]);let dd=a-fa;dd=Math.atan2(Math.sin(dd),Math.cos(dd));a=fa+Math.max(-.22,Math.min(.22,dd))}
     if(id==='musashi'){line(g,[add(hip,-9,4),add(hip,-36,24)],5,tone('#14141a',0));line(g,[add(hip,-34,22),add(hip,-38,26)],5.4,tone('#8a6a2a',0));line(g,[add(hip,-9,4),add(hip,0,-6)],4,tone('#d8d0b8',0))}
     if(NM){line(g,[add(hip,-9,4),add(hip,-38,40)],6,tone('#2a2a2e',0));line(g,[add(hip,-34,34),add(hip,-38,40)],6.4,tone('#c99c36',0));line(g,[add(hip,-9,4),add(hip,-1,-9)],4.6,tone('#4a2c16',0));line(g,[add(hip,-14,0),add(hip,-2,5)],3.4,tone('#c99c36',0))}
@@ -2112,7 +2112,7 @@ function particles(){
   fxs.forEach(s=>s.l--);fxs=fxs.filter(s=>s.l>0);
   sparks=sparks.filter(s=>s.l>0);stains.forEach(s=>s.l--);stains=stains.filter(s=>s.l>0);
 }
-const GROUND=k=>k==='smash'||k==='slash'||k==='mill'||k==='bones'||k==='root'||k==='boom'||k==='bolt'||k==='hfire'||k==='stake'||k==='rain'||k==='grab';
+const GROUND=k=>k==='smash'||k==='slash'||k==='mill'||k==='bones'||k==='root'||k==='boom'||k==='bolt'||k==='hfire'||k==='stake'||k==='rain'||k==='grab'||k==='cross';
 const clampX=x=>Math.max(50,Math.min(W-50,x));
 function special(f,o){
   const id=f.c.id, d=f.face;
@@ -2132,7 +2132,7 @@ function special(f,o){
   if(id==='swamp')shot({kind:'root',x:o.x,vx:0,y:0,delay:24,life:14,dmg:16,stun:70,push:2,r:40});
   if(id==='chimera'){[-34,0,34].forEach((off,k)=>shot({kind:'fire',vx:d*(8+k%2),y:f.y-100+off,r:22,dmg:11,stun:22,push:6}));f.dash=0}
   if(id==='napoleon'){f.gun=!f.gun;beep(520,.06,'square',.1,-200);beep(300,.1,'triangle',.08,200)}
-  if(id==='joan'){shot({kind:'holy',vx:d*9,y:f.y-100,r:30,dmg:15});f.hp=Math.min(f.max,f.hp+4);beep(660,.25,'sine',.1,200)}
+  if(id==='joan'){f.hp=Math.min(f.max,f.hp+5);[-110,-55,0,55,110].sort(()=>Math.random()-.5).forEach((dx,k)=>shot({kind:'cross',x:clampX(o.x+dx),vx:0,y:0,delay:26+k*9,life:14,dmg:9,stun:20,push:4,r:30}));beep(660,.3,'sine',.1,300);beep(880,.4,'sine',.08,200)}
   if(id==='berserker'){f.dash=26;shake=6;beep(90,.4,'sawtooth',.14,-40)}
   if(id==='musashi'){f.vx=d*14;shot({kind:'bash',x:f.x+d*50,y:f.y-95,vx:d*14,life:12,r:34,dmg:16,stun:20,push:10});beep(900,.12,'sawtooth',.1,-500)}
   if(id==='anansi'){shot({kind:'root',web:1,x:o.x,vx:0,y:0,delay:24,life:14,dmg:12,stun:70,push:2,r:40})}
@@ -2869,7 +2869,12 @@ function render(){
   for(const s of shots){
     const d=Math.sign(s.vx)||1;
     g.save();g.shadowBlur=22;
-    if(s.kind==='stake'){g.shadowColor='#000';
+    if(s.kind==='cross'){g.shadowColor='#ffe27a';const dl=s.delay>0,fl=dl?Math.min(1,Math.max(0,1-s.delay/22)):1,cyy=dl?-70+(FLOOR-60+70)*fl:FLOOR-60,al=dl?1:Math.max(0,(s.life??10)/14);
+      if(dl){g.globalAlpha=.55;g.strokeStyle='#ffe27a';g.lineWidth=3;g.beginPath();g.ellipse(s.x,FLOOR+2,28,7,0,0,7);g.stroke();g.globalAlpha=1}
+      if(dl&&fl>0)line(g,[[s.x,cyy-150],[s.x,cyy-30]],8,'rgba(255,244,190,.35)');
+      if(!dl||fl>0){g.globalAlpha=al;g.fillStyle='#8a6a10';g.fillRect(s.x-9,cyy-42,18,86);g.fillRect(s.x-28,cyy-24,56,18);g.fillStyle='#f0d070';g.fillRect(s.x-6,cyy-40,12,82);g.fillRect(s.x-26,cyy-22,52,14);g.fillStyle='#fff6c8';g.fillRect(s.x-3,cyy-38,4,74);g.fillRect(s.x-24,cyy-20,48,4);g.globalAlpha=1}
+      if(!dl){g.globalAlpha=al*.7;g.strokeStyle='#fff6c8';g.lineWidth=5;g.beginPath();g.ellipse(s.x,FLOOR+3,20+(14-(s.life??10))*9,(20+(14-(s.life??10))*9)*.16,0,0,7);g.stroke();g.globalAlpha=1}}
+    else if(s.kind==='stake'){g.shadowColor='#000';
       if(s.delay>0){g.strokeStyle='#c8a070';g.lineWidth=3;g.beginPath();g.ellipse(s.x,FLOOR+2,30,8,0,0,7);g.stroke()}
       else{const h=150*Math.min(1,(15-(s.life??10))/4);poly(g,[[s.x-12,FLOOR+4],[s.x-8,FLOOR-h*.8],[s.x,FLOOR-h],[s.x+8,FLOOR-h*.8],[s.x+12,FLOOR+4]],'#6a4426');
         poly(g,[[s.x+2,FLOOR+4],[s.x+1,FLOOR-h],[s.x+8,FLOOR-h*.8],[s.x+12,FLOOR+4]],'#3e2614');poly(g,[[s.x-3,FLOOR-h*.8],[s.x,FLOOR-h],[s.x+3,FLOOR-h*.8]],'#aa1018')}
@@ -3951,6 +3956,7 @@ Object.assign(EN,{'Música':'Music','Tamanho dos botões de toque':'Touch button
 Object.assign(EN,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Feathered dragon, boss. Special: flies and breathes fire.','Caçador de Dragões':'Dragon Hunter','Derrote Quetzalcóatl.':'Defeat Quetzalcoatl.'});Object.assign(ES,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Dragón emplumado, jefe. Especial: vuela y lanza fuego.','Caçador de Dragões':'Cazador de Dragones','Derrote Quetzalcóatl.':'Derrota a Quetzalcóatl.'});
 Object.assign(EN,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Viking king with an axe. The less health he has, the more damage he deals. Special: charge.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Spear and shield. Blocks almost all damage. Special: throws his shield, stuns and runs the rival down.'});Object.assign(ES,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Rey vikingo con hacha. Cuanta menos vida tiene, más daño causa. Especial: embestida.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Lanza y escudo. Bloquea casi todo el daño. Especial: lanza su escudo, aturde y arrolla al rival.'});
 Object.assign(EN,{'Não':'No','Bastão Estendido':'Extended Staff','Pesagem do Coração':'Weighing of the Heart','Raio do Olimpo':'Olympian Thunderbolt','Martelo Trovejante':'Thunder Hammer','Golpe de Titã':'Titan\'s Blow','Esmagamento Demoníaco':'Demonic Crush','Punho Monstruoso':'Monstrous Fist','Investida do Labirinto':'Labyrinth Charge','Sede de Sangue':'Thirst for Blood','Floresta de Estacas':'Forest of Stakes','Garras da Lua':'Claws of the Moon','Maldição das Ligaduras':'Curse of the Bandages','Olhar de Pedra':'Stone Gaze','Raízes do Pântano':'Swamp Roots','Casulo de Teia':'Web Cocoon','Correntes do Krampus':'Krampus\' Chains','Presente Explosivo':'Explosive Gift','A Ceifa':'The Reaping','Chamas do Submundo':'Flames of the Underworld','Gungnir':'Gungnir','Mil Ilusões':'Thousand Illusions','Lança de Valhalla':'Spear of Valhalla','Luz Divina':'Divine Light','Excalibur':'Excalibur','Lâmina da Guerreira':'Warrior\'s Blade','Corte Único':'Single Cut','Flecha Certeira':'True Arrow','Corte Gordiano':'Gordian Cut','Canhão Imperial':'Imperial Cannon','Assobio Final':'Final Whistle','Carga da Lança':'Lance Charge','Sopro do Dragão Emplumado':'Feathered Dragon\'s Breath','Fogo da Quimera':'Chimera Fire','Machado de Ragnar':'Ragnar\'s Axe','Muralha Esmagadora':'Crushing Wall','Picada da Áspide':'Asp\'s Bite','Esmagamento':'Crush','FINALIZADOR':'FINISHER','Finalizadores':'Finishers','Só no último':'Last round only','Sempre':'Always'});Object.assign(ES,{'Não':'No','Bastão Estendido':'Bastón Extendido','Pesagem do Coração':'Pesaje del Corazón','Raio do Olimpo':'Rayo del Olimpo','Martelo Trovejante':'Martillo Atronador','Golpe de Titã':'Golpe de Titán','Esmagamento Demoníaco':'Aplastamiento Demoníaco','Punho Monstruoso':'Puño Monstruoso','Investida do Labirinto':'Embestida del Laberinto','Sede de Sangue':'Sed de Sangre','Floresta de Estacas':'Bosque de Estacas','Garras da Lua':'Garras de la Luna','Maldição das Ligaduras':'Maldición de las Vendas','Olhar de Pedra':'Mirada de Piedra','Raízes do Pântano':'Raíces del Pantano','Casulo de Teia':'Capullo de Telaraña','Correntes do Krampus':'Cadenas del Krampus','Presente Explosivo':'Regalo Explosivo','A Ceifa':'La Siega','Chamas do Submundo':'Llamas del Inframundo','Gungnir':'Gungnir','Mil Ilusões':'Mil Ilusiones','Lança de Valhalla':'Lanza del Valhalla','Luz Divina':'Luz Divina','Excalibur':'Excalibur','Lâmina da Guerreira':'Hoja de la Guerrera','Corte Único':'Corte Único','Flecha Certeira':'Flecha Certera','Corte Gordiano':'Corte Gordiano','Canhão Imperial':'Cañón Imperial','Assobio Final':'Silbido Final','Carga da Lança':'Carga de la Lanza','Sopro do Dragão Emplumado':'Aliento del Dragón Emplumado','Fogo da Quimera':'Fuego de la Quimera','Machado de Ragnar':'Hacha de Ragnar','Muralha Esmagadora':'Muralla Aplastante','Picada da Áspide':'Picadura del Áspid','Esmagamento':'Aplastamiento','FINALIZADOR':'FINALIZADOR','Finalizadores':'Finalizadores','Só no último':'Solo el último','Sempre':'Siempre'});
+Object.assign(EN,{'Espada e estandarte. Especial: ergue a espada e faz cair cruzes do céu.':'Sword and banner. Special: raises her sword and calls crosses down from the sky.'});Object.assign(ES,{'Espada e estandarte. Especial: ergue a espada e faz cair cruzes do céu.':'Espada y estandarte. Especial: alza la espada y hace caer cruces del cielo.'});
 Object.assign(ES,{'Cores do menu':'Colores del menú','Cores personalizadas':'Colores personalizados','Fundo':'Fondo','Texto':'Texto','Destaque':'Acento','Preto e branco':'Blanco y negro','Clássico':'Clásico','Azul':'Azul','Verde':'Verde','Roxo':'Morado','Vermelho':'Rojo','Claro':'Claro','Repor preto e branco':'Restablecer blanco y negro'});
 for(const k in EN)EN_UP[k.toUpperCase()]=EN[k].toUpperCase();for(const k in ES)ES_UP[k.toUpperCase()]=ES[k].toUpperCase();
 const THEMES={
