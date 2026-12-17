@@ -1336,7 +1336,7 @@ function drawFighter(g,c,p){
   if(id==='hercules'||id==='anubis'||id==='monster'){if(id!=='monster'){line(g,[P(l-12,22),P(l-17,8),P(l-6,-2)],2,dark);for(const a of [.52,.38,.24])line(g,[P(l*a,2),P(l*a,11)],1.8,dark);line(g,[P(l*.62,7),P(4,7)],1.6,dark)}}
   if(id==='hercules'){line(g,[P(l+12,-14),P(l*.4,16)],11,tone('#a8722e',0));disc(g,...P(l+4,-12),11,tone('#b98234',0))}
   if(id==='anubis'){poly(g,[P(l+14,-14),P(l-4,-8),P(l-14,16),P(l,24),P(l+14,8)],tone('#c99c36',0));for(const a of [0,8])line(g,[P(l-8+a,-8),P(l-12+a,20)],3,tone('#1f4f86',0))}
-  if(id==='valkyrie'){for(const a of [.25,.42])line(g,[P(l*a,-13),P(l*a,13)],2.2,dark);disc(g,...P(l-16,13),6.4,tone('#c3cdd8',0));disc(g,...P(l-16,13),1.9,tone('#c99c36',0));disc(g,...P(l+2,-14),12,tone('#7d8896',0))}
+  if(id==='valkyrie'){for(const a of [.25,.42])line(g,[P(l*a,-13),P(l*a,13)],2.2,dark);disc(g,...P(l-16,13),6.4,tone('#c3cdd8',0));disc(g,...P(l-16,13),1.9,tone('#c99c36',0))}
   if(id==='monster'){poly(g,[P(l+14,4),P(l-8,16),P(l-2,-2)],tone(L.skin,-.15));line(g,[P(l+8,2),P(l-4,10)],1.4,tone('#4a1c1c',0));line(g,[P(l*.55,6),P(4,12)],2,dark);for(const a of [.2,.35,.5])disc(g,...P(l*a,9),2.2,tone('#14100c',0))}
   if(id==='wukong'){for(const a of [.3,.48,.66])line(g,[P(l*a,-13),P(l*a,13)],2.4,dark);disc(g,...P(l-10,8),9,tone('#e6bd55',0));disc(g,...P(l-10,8),4,tone('#8f1f1a',0));disc(g,...P(l+6,-14),11,tone('#c99c36',0))}
   if(id==='quixote'){line(g,[P(l*.18,-14),P(l*.8,13)],4,tone('#8b1c1c',0));for(const a of [.3,.5,.68])disc(g,...P(l*a,0),1.7,tone('#d8d0b0',0));disc(g,...P(l+4,-15),10,tone('#b8c0c8',0));disc(g,...P(l+4,-15),5,tone('#8a929a',0))}
