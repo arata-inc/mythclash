@@ -3758,6 +3758,7 @@ const CONQ=[
  {t:'Sobrevivente',c:'#ff9a6a',d:'Vença 10 ondas na Sobrevivência.',m:10,g:s=>s.sv||0},
  {t:'Campeão do Torneio',c:'#ffd870',d:'Vença um Torneio de 8.',m:1,g:s=>s.tn||0},
  {t:'Desafiante Diário',c:'#8fd8ff',d:'Conclua o Desafio diário 3 dias seguidos.',m:3,g:s=>s.dd||0},
+ {t:'Rei Macaco',c:'#ff3b3b',d:'Ganhe 20 partidas seguidas na Partida rápida online.',m:20,g:s=>s.qs||0},
 ];
 const cMax=q=>typeof q.m==='function'?q.m():q.m;
 const accStats=u=>u.stats||(u.stats={w:0,l:0,st:0,bs:0,bo:{},fi:{},ul:0,cb:0,tw:0,fl:0,fw:0});
@@ -4074,7 +4075,7 @@ setInterval(()=>{try{
   if(phase!=='match'){qmDone=false;return}
   if(qmDone)return;const w=F.findIndex(f=>f.wins>=need());if(w<0)return;qmDone=true;
   const me=net.role==='guest'?1:0;let n=w===me?qmStreak()+1:0;try{localStorage.setItem('mc-qmst',String(n))}catch(_){}
-  if(w===me){if(n>=20)awardSkin('wukongD');else accToast(n+'/20','#ff3b3b','Sequência online:')}
+  if(w===me){try{const u=accUser();if(u){const st=accStats(u);if(n>(st.qs||0)){st.qs=Math.min(n,20);accSave()}accCheck(u)}}catch(_){}if(n>=20)awardSkin('wukongD');else accToast(n+'/20','#ff3b3b','Sequência online:')}
 }catch(_){}},700);
 async function quickMatch(){
   if(!net.on)return;
@@ -4115,8 +4116,8 @@ async function quickMatch(){
   if(mmRun===my){const ok=Date.now()-t0>=180000;mmStop(ok?'Não encontrámos adversário. Tente outra vez daqui a pouco.':'')}
 }
 $('#quick').onclick=quickMatch;
-Object.assign(EN,{'Sequência online:':'Online streak:','Partida rápida':'Quick match','Cancelar busca':'Cancel search','Busca cancelada.':'Search cancelled.','A procurar um adversário…':'Looking for an opponent…','À espera de um adversário…':'Waiting for an opponent…','Adversário encontrado! Escolham os lutadores e carregue em LUTAR.':'Opponent found! Pick your fighters and press FIGHT.','Adversário encontrado! Escolha o seu lutador e espere que o anfitrião comece.':'Opponent found! Pick your fighter and wait for the host to start.','A partida rápida só funciona no jogo descarregado (ficheiro, Windows ou site).':'Quick match only works in the downloaded game (file, Windows or website).','Não encontrámos adversário. Tente outra vez daqui a pouco.':'We could not find an opponent. Try again in a moment.'});
-Object.assign(ES,{'Sequência online:':'Racha en línea:','Partida rápida':'Partida rápida','Cancelar busca':'Cancelar búsqueda','Busca cancelada.':'Búsqueda cancelada.','A procurar um adversário…':'Buscando un rival…','À espera de um adversário…':'Esperando a un rival…','Adversário encontrado! Escolham os lutadores e carregue em LUTAR.':'¡Rival encontrado! Elijan sus luchadores y pulsa LUCHAR.','Adversário encontrado! Escolha o seu lutador e espere que o anfitrião comece.':'¡Rival encontrado! Elige tu luchador y espera a que el anfitrión empiece.','A partida rápida só funciona no jogo descarregado (ficheiro, Windows ou site).':'La partida rápida solo funciona en el juego descargado (archivo, Windows o sitio web).','Não encontrámos adversário. Tente outra vez daqui a pouco.':'No encontramos rival. Inténtalo de nuevo en un momento.'});
+Object.assign(EN,{'Rei Macaco':'Monkey King','Ganhe 20 partidas seguidas na Partida rápida online.':'Win 20 matches in a row in online Quick match.','Sequência online:':'Online streak:','Partida rápida':'Quick match','Cancelar busca':'Cancel search','Busca cancelada.':'Search cancelled.','A procurar um adversário…':'Looking for an opponent…','À espera de um adversário…':'Waiting for an opponent…','Adversário encontrado! Escolham os lutadores e carregue em LUTAR.':'Opponent found! Pick your fighters and press FIGHT.','Adversário encontrado! Escolha o seu lutador e espere que o anfitrião comece.':'Opponent found! Pick your fighter and wait for the host to start.','A partida rápida só funciona no jogo descarregado (ficheiro, Windows ou site).':'Quick match only works in the downloaded game (file, Windows or website).','Não encontrámos adversário. Tente outra vez daqui a pouco.':'We could not find an opponent. Try again in a moment.'});
+Object.assign(ES,{'Rei Macaco':'Rey Mono','Ganhe 20 partidas seguidas na Partida rápida online.':'Gana 20 partidas seguidas en la Partida rápida en línea.','Sequência online:':'Racha en línea:','Partida rápida':'Partida rápida','Cancelar busca':'Cancelar búsqueda','Busca cancelada.':'Búsqueda cancelada.','A procurar um adversário…':'Buscando un rival…','À espera de um adversário…':'Esperando a un rival…','Adversário encontrado! Escolham os lutadores e carregue em LUTAR.':'¡Rival encontrado! Elijan sus luchadores y pulsa LUCHAR.','Adversário encontrado! Escolha o seu lutador e espere que o anfitrião comece.':'¡Rival encontrado! Elige tu luchador y espera a que el anfitrión empiece.','A partida rápida só funciona no jogo descarregado (ficheiro, Windows ou site).':'La partida rápida solo funciona en el juego descargado (archivo, Windows o sitio web).','Não encontrámos adversário. Tente outra vez daqui a pouco.':'No encontramos rival. Inténtalo de nuevo en un momento.'});
 for(const k in EN)EN_UP[k.toUpperCase()]=EN[k].toUpperCase();for(const k in ES)ES_UP[k.toUpperCase()]=ES[k].toUpperCase();
 /* ---------- cores do menu ---------- */
 Object.assign(EN,{'Cores do menu':'Menu colors','Cores personalizadas':'Custom colors','Fundo':'Background','Texto':'Text','Destaque':'Accent','Preto e branco':'Black and white','Clássico':'Classic','Azul':'Blue','Verde':'Green','Roxo':'Purple','Vermelho':'Red','Claro':'Light','Repor preto e branco':'Reset to black and white'});
