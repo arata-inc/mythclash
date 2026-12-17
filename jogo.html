@@ -5,7 +5,7 @@
 <style>
 /* Layout: título, depois escolha de lutadores OU palco 16:9 com controles abaixo */
 [hidden]{display:none!important}
-:root{color-scheme:dark;--bg:#000000;--panel:#1a1a1a;--line:#4d4d4d;--fg:#ffffff;--muted:#999999;--gold:#ffffff;--home1:#242424;--home2:#080808;--inp:#0d0d0d;--onacc:#111111;--fx:grayscale(1);--p1:#ff6b57;--p2:#47c8e8;
+:root{color-scheme:dark;--bg:#000000;--panel:#1a1a1a;--line:#4d4d4d;--fg:#ffffff;--muted:#999999;--gold:#ffffff;--home1:#242424;--home2:#080808;--inp:#0d0d0d;--onacc:#111111;--p1:#ff6b57;--p2:#47c8e8;
 --display:"Cinzel",Georgia,serif;--body:"Barlow",system-ui,sans-serif}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
 main{max-width:960px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -147,7 +147,6 @@ input[type=range]{accent-color:var(--gold);width:160px}
 .skrow .lab{color:var(--muted);flex:1 1 100%}
 .skrow button{display:flex;align-items:center;gap:7px;padding:6px 12px}
 .sw{width:14px;height:14px;border-radius:50%;border:1px solid #000;display:inline-block}
-#banner{filter:var(--fx)}
 .modal .thc{display:flex;align-items:center;gap:6px}
 input[type=color]{width:40px;height:28px;padding:0;border:2px solid var(--line);border-radius:6px;background:none;cursor:pointer}
 #thPre{gap:6px}
@@ -3599,7 +3598,6 @@ function applyTheme(){
   set('--panel',x.panel||thMix(bg,fg,.1));set('--line',x.line||thMix(bg,fg,.3));set('--muted',x.muted||thMix(fg,bg,.4));
   set('--home1',x.h1||thMix(bg,fg,.14));set('--home2',x.h2||thMix(bg,fg,.03));set('--inp',x.inp||thMix(bg,fg,.05));
   set('--onacc',thLum(ac)>.55?'#111111':'#ffffff');
-  set('--fx',thGray(bg)&&thGray(fg)&&thGray(ac)?'grayscale(1)':'none');
   st.colorScheme=thLum(bg)>.5?'light':'dark';
   document.querySelectorAll('#thPre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===THEME.p));
   const q=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};q('thBg',bg);q('thFg',fg);q('thAc',ac);
