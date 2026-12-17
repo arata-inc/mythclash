@@ -962,7 +962,7 @@ SKINS.wolf.push(SPV('Renahomem','wolfRena','r',FLR(3),'renaH',{skin:'#8a5a38',ar
 SKINS.silbon.push(SPV('El Silbón Clima de Festas','silbonFest','r',FLR(2),'festS',{arm:'#7a1f26',chest:'#7a1f26',fore:'#cfc7b4',waist:'#2a1c12',thigh:'#3a2c22',boot:'#2a1c12'},{}));
 SKINS.robin.push(SPV('Elfo Hood','robinElf','r',FLR(1),'elfR',{chest:'#2f8a3a',arm:'#2f8a3a',fore:'#c1272d',waist:'#5a3a22'},{'#264a20':'#2f8a3a','#2d5326':'#c1272d'}));
 SKINS.monster.push(SPV('Victor Frankenstein','monsterVictor','r','Modo Chefe: derrote o Minotauro.','victor',{skin:'#e0bc9e',arm:'#2c2530',fore:'#2c2530',chest:'#2c2530',waist:'#4a3524',thigh:'#3a3440',shin:'#3a3440',boot:'#17130f'},{}));
-SKINS.wukong.push(SPV('Wukong Destinado','wukongD','m','Modo Chefe: derrote Quetzalcóatl.','wukongD',{skin:'#4a3a30',arm:'#1c1a20',fore:'#c9a24a',chest:'#1c1a20',waist:'#c9a24a',thigh:'#1c1a20',shin:'#2a2326',boot:'#c9a24a'},{}));
+SKINS.wukong.push(SPV('Wukong Destinado','wukongD','m','Modo Chefe: derrote Quetzalcóatl.','wukongD',{skin:'#17131a',arm:'#1c1a20',fore:'#c9a24a',chest:'#1c1a20',waist:'#c9a24a',thigh:'#1c1a20',shin:'#2a2326',boot:'#c9a24a'},{}));
 const SK_UK={};for(const id in SKINS)SKINS[id].forEach(x=>{if(x.uk)SK_UK[x.uk]=x});
 let skinU={};try{skinU=JSON.parse(localStorage.getItem('arena-skinU')||'{}')||{}}catch(_){}
 const skinOwned=X=>!X||!X.uk||!!skinU[X.uk]||accAllSk();
@@ -1195,8 +1195,8 @@ function head0(g,id,L,h,t){
   if(id==='mummy'){for(let i=0;i<7;i++)line(g,[[x-14,y-16+i*5],[x+13,y-12+i*5-(i%2)*4]],2,tone(i%2?'#a89a76':'#e4d8b8',0));disc(g,x+9,y-2,2,'#ff8a20')}
   if(id==='oni'){for(const dx of [6,11])poly(g,[[x+dx,y+11],[x+dx+2,y+3],[x+dx+4,y+11]],'#f4ead0')}
   if(id==='hades'){line(g,[[x-12,y-13],[x+12,y-15]],4,tone('#e0c060',0));poly(g,[[x+2,y+13],[x+12,y+12],[x+9,y+28]],tone('#10142a',0))}
-  if(id==='wukong'){poly(g,[[x-14,y+10],[x-18,y-8],[x-8,y-18],[x+8,y-17],[x-3,y-10],[x-6,y+2],[x+1,y+16],[x-8,y+18]],tone('#6a3d1c',0));
-    disc(g,x+13,y+8,6,tone('#d59a6a',0));line(g,[[x+9,y+10],[x+18,y+9]],1.5,'#3a1a10');
+  if(id==='wukong'){poly(g,[[x-14,y+10],[x-18,y-8],[x-8,y-18],[x+8,y-17],[x-3,y-10],[x-6,y+2],[x+1,y+16],[x-8,y+18]],tone(SKFX==='wukongD'?'#0e0b10':'#6a3d1c',0));
+    disc(g,x+13,y+8,6,tone(SKFX==='wukongD'?'#2a2228':'#d59a6a',0));line(g,[[x+9,y+10],[x+18,y+9]],1.5,'#3a1a10');
     line(g,[[x-14,y-9],[x+13,y-11]],4.5,tone('#e0ad3c',0));
     for(const [dx,dy,c] of [[-52,-30,'#b72a1e'],[-34,-50,'#d8452c']]){g.strokeStyle=tone(c,0);g.lineWidth=3.5;g.beginPath();g.moveTo(x,y-14);g.quadraticCurveTo(x-6,y-52,x+dx+Math.sin(t/9)*4,y+dy);g.stroke()}}
   if(id==='zeus'){poly(g,[[x-4,y+6],[x+10,y+9],[x+17,y+8],[x+16,y+22],[x+8,y+36],[x-1,y+24]],tone('#e2e2e6',0));
@@ -1412,7 +1412,7 @@ function drawFighter(g,c,p){
   if(id==='death'||id==='hades'||id==='arthur'||id==='thor'||id==='vlad'||id==='alexander'||id==='loki'||id==='odin'){const w=Math.sin(t/11)*5,col={death:'#0c0a10',hades:'#1c1040',arthur:'#8e1522',thor:'#7a1c1c',vlad:'#2a0c10',alexander:'#b0182a',loki:'#1b4a30',odin:'#1f3a78'}[id];
     poly(g,[add(sb,-2,-10),[sb[0]-30+w,-92],[-56+w*1.6,id==='death'?-4:-26],[-38,id==='death'?-18:-34],[-26+w,-12],[-10,-50],add(hip,0,0)],tone(col,0))}
   if(id==='zeus'){poly(g,[add(sb,0,-6),[-48+Math.sin(t/11)*5,-34],[-30,-24],[-12,-60],add(hip,-6,0)],tone('#4a2c78',0))}
-  if(id==='wukong'){g.strokeStyle=tone('#7a4a28',0);g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(...add(hip,-8,0));g.bezierCurveTo(-56,hip[1]+36,-66,hip[1]-14,-46,hip[1]-26+Math.sin(t/10)*8);g.stroke()}
+  if(id==='wukong'){g.strokeStyle=tone(SKFX==='wukongD'?'#0e0b10':'#7a4a28',0);g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(...add(hip,-8,0));g.bezierCurveTo(-56,hip[1]+36,-66,hip[1]-14,-46,hip[1]-26+Math.sin(t/10)*8);g.stroke()}
   if(id==='anansi'){const gy=Math.max(j.bf[1],j.ff[1])+2,sw=Math.sin(t/9)*3;
     const lg=(x0,y0,dx,k)=>{const lowY=Math.max(j.bf[1],j.ff[1]),fo=k%2?j.ff:j.bb||j.bf,fo2=k%2?j.ff:j.bf,off=(fo2[0]-hip[0]-(k%2?6:-8))*1.5,lift=Math.max(0,lowY-fo2[1])*1.3;
       const a=[x0,y0],e=[x0+dx*1.05+off,gy-lift],m1=[x0+dx*.45+off*.4,Math.min(y0-30,(y0+e[1])/2-26-k*3)],m2=[mix(a,e,.85)[0],e[1]-14];
