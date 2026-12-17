@@ -1260,9 +1260,9 @@ function drawFighter(g,c,p){
   }
   petrified=!!p.stone;RC=skinRC(c.id,p.skin||0);SKFX=RC&&RC.fx||'';petIce=!!p.ice;
   const{j,ext,kind,t,st,wa}=pose(p,c.id),L=(RC&&RC.look)?Object.assign({},LOOK[c.id],RC.look):LOOK[c.id],id=c.id,{hip,chest}=j;
-  const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:1,fl=FEM?.8:1;
+  const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:1,fl=FEM?.8:id==='thor'?1.14:1,TH=id==='thor';
   const sf=FEM?add(chest,7,-7):add(chest,10,-9),sb=FEM?add(chest,-8,-9):add(chest,-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
-  const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex,mk=MUSC.includes(id)?1.14:1;
+  const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex,mk=MUSC.includes(id)?(TH?1.3:1.14):1;
     muscle(g,s,e,10.5*fm*mk,10.8*fm*mk,6.4*fm*mk,d(L.arm),.36);disc(g,s[0]+1,s[1]-1,10.2*fm,tone(d(L.arm),.12));muscle(g,e,h,7*fm*mk,8*fm*mk,4*fm,d(L.fore),.24);mdef(g,s,e,3,.2,.72,d(L.arm),-.42);mdef(g,s,e,-4,.1,.35,d(L.arm),.25);mdef(g,e,h,2.5,.18,.78,d(L.fore),-.4);mdef(g,e,h,-3,.1,.5,d(L.fore),.22);disc(g,e[0],e[1],3.2*fm,tone(d(L.arm),.1));if(mk>1)muscArm(g,s,e,h,d(L.arm),d(L.fore));
     if(L.fore!==L.arm)line(g,[mix(e,h,.82),mix(e,h,.7)],12,tone(d(L.fore),.35));
     if(!open)fist(g,h,e,d(L.skin))};
@@ -1312,8 +1312,10 @@ function drawFighter(g,c,p){
   const tg=g.createLinearGradient(...P(l*.6,26),...P(l*.6,-26));
   {const li=tone(L.chest,.2),ba=tone(L.chest,0),sh=tone(L.chest,-.4);tg.addColorStop(0,li);tg.addColorStop(.15,li);tg.addColorStop(.15,ba);tg.addColorStop(.58,ba);tg.addColorStop(.58,sh);tg.addColorStop(1,sh)}
   if(FEM){g.fillStyle=tg;g.beginPath();g.moveTo(...P(-12,-20));g.quadraticCurveTo(...P(l*.42,-4),...P(l-2,-16));g.quadraticCurveTo(...P(l+14,-5),...P(l+10,5));g.quadraticCurveTo(...P(l+3,24),...P(l-17,20));g.quadraticCurveTo(...P(l*.36,3),...P(-12,20));g.closePath();g.fill()}else{
-  g.fillStyle=tg;g.beginPath();g.moveTo(...P(-6,-13));g.quadraticCurveTo(...P(l*.5,-13),...P(l-2,-23));g.quadraticCurveTo(...P(l+20,-6),...P(l+14,6));
-  g.quadraticCurveTo(...P(l+8,28),...P(l-18,22));g.quadraticCurveTo(...P(l*.35,10),...P(-6,15));g.closePath();g.fill();}
+  g.fillStyle=tg;g.beginPath();
+  if(TH){g.moveTo(...P(-6,-18));g.quadraticCurveTo(...P(l*.5,-18),...P(l-2,-26));g.quadraticCurveTo(...P(l+22,-8),...P(l+16,8));g.quadraticCurveTo(...P(l+12,32),...P(l*.5,38));g.quadraticCurveTo(...P(l*.12,38),...P(-6,23));g.closePath()}else{
+  g.moveTo(...P(-6,-13));g.quadraticCurveTo(...P(l*.5,-13),...P(l-2,-23));g.quadraticCurveTo(...P(l+20,-6),...P(l+14,6));
+  g.quadraticCurveTo(...P(l+8,28),...P(l-18,22));g.quadraticCurveTo(...P(l*.35,10),...P(-6,15));g.closePath()}g.fill();}
   if(FEM){const bc=P(l-12,17);g.fillStyle='rgba(255,235,215,.16)';g.beginPath();g.ellipse(bc[0]+1,bc[1]-2,3.6,2.8,-.5,0,7);g.fill();
     line(g,[P(l-24,20),P(l-19,12)],1.3,'rgba(0,0,0,.28)');line(g,[P(l*.42,-6),P(l*.4,5)],1,'rgba(0,0,0,.18)')}
   muscle(g,P(l+12,0),add(j.head,-3,10),FEM?6.5:10.5,FEM?5.5:9,FEM?5:8.5,L.skin,.5);
@@ -1358,7 +1360,7 @@ function drawFighter(g,c,p){
   if(id==='death'){for(let i=0;i<4;i++)line(g,[P(l-8-i*8,2),P(l-12-i*8,14)],2.5,tone('#d8d2c0',0))}
   if(id==='arthur'){disc(g,...P(l*.6,6),8,tone('#e8bc40',0));line(g,[P(l+6,-15),P(l-6,16)],4,tone('#c3cdd8',0))}
   if(id==='mulan'){line(g,[P(l+10,8),P(l*.4,-6)],3,tone('#d3a640',0));for(const a of [.7,.5])disc(g,...P(l*a,10),2,tone('#f0d890',0))}
-  if(id==='thor'){for(const a of [.7,.45])for(const b of [-4,10])disc(g,...P(l*a,b),4,tone('#aab6c4',0))}
+  if(id==='thor'){for(const a of [.7,.45])for(const b of TH?[-8,16]:[-4,10])disc(g,...P(l*a,b),4,tone('#aab6c4',0))}
   if(id==='oni'){for(const a of [.52,.38,.24])line(g,[P(l*a,2),P(l*a,11)],1.8,dark);line(g,[P(l-12,22),P(l-17,8),P(l-6,-2)],2,dark)}
   if(id==='wolf'){for(let i=0;i<9;i++)line(g,[P(14+i*5,-12-(i%2)*5),P(8+i*5,-20)],3,tone('#4a3a30',0))}
   if(id==='krampus'||id==='krampusjr'){for(let i=0;i<9;i++)line(g,[P(12+i*5,-14-(i%2)*4),P(8+i*5,-22)],3,tone('#f4f4ee',0));
@@ -1375,8 +1377,8 @@ function drawFighter(g,c,p){
   if(id==='wukong'||id==='robin'||id==='quixote')poly(g,[P(6,-14),P(6,16),add(hip,18+w,30),add(hip,4,20),add(hip,-14+w,32)],tone(id==='wukong'?'#c7852a':id==='robin'?'#2d5326':'#5b4330',0));
   if(id==='krampus'||id==='krampusjr'||id==='santa')line(g,[add(hip,-15+w,32),add(hip,3,24),add(hip,18+w,32)],6,tone('#f4f4ee',0));
   if(id==='santa'){disc(g,...P(l*.42,8),22,tone('#c8202a',.12));for(let i=0;i<6;i++)disc(g,...P(l+4,-12+i*5),5,tone('#f4f4ee',0))}
-  line(g,[P(5,FEM?-10:-14),P(5,FEM?11:15)],FEM?7:10,tone(L.waist,-.1));disc(g,...P(5,FEM?8:10),FEM?4:5,tone('#d3a640',0));
-  for(let q=FEM?-9:-12;q<=(FEM?5:9);q+=3.5)disc(g,...P(5,q),.7,tone(L.waist,.45));disc(g,...P(5,FEM?8:10),FEM?2.1:2.6,tone('#8a6a1c',0));line(g,[P(5,FEM?8:10),P(5,FEM?8:10).map((v,i)=>v+(i?0:0))],.1,'#000');
+  line(g,[P(5,FEM?-10:TH?-18:-14),P(5,FEM?11:TH?25:15)],FEM?7:10,tone(L.waist,-.1));disc(g,...P(5,FEM?8:TH?19:10),FEM?4:5,tone('#d3a640',0));
+  for(let q=FEM?-9:TH?-16:-12;q<=(FEM?5:TH?15:9);q+=3.5)disc(g,...P(5,q),.7,tone(L.waist,.45));disc(g,...P(5,FEM?8:TH?19:10),FEM?2.1:2.6,tone('#8a6a1c',0));
 
   if(SKFX)skBody(g,id,hip,chest,sf,sb,t);
   head(g,id,L,j.head,t);
