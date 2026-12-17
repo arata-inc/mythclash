@@ -1,6 +1,6 @@
 {
  "version": "4.4",
  "file": "jogo.html",
- "sha256": "9184d762fb965603a89c0ebbbd9ead8aa2e30b273e97751edc927cd955cb9ba8",
- "notes": "4.4: Finalizadores no KO, um por lutador (opção Sempre / Só no último / Não)."
+ "sha256": "3b6207502d3d10a0db20bdb13756da8b5a919e3d50ddd10bd30304e98b8de664",
+ "notes": "4.4: Nomes dos finalizadores traduzidos para inglês e espanhol."
 }
