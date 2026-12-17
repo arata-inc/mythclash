@@ -1,6 +1,6 @@
 {
  "version": "4.4",
  "file": "jogo.html",
- "sha256": "95a39035771f23ae10762d05cf0c920831b33d196850dcb4387522f5f831c0a9",
- "notes": "Modo Treino, cooldown, 7 novos lutadores, agarrão, esquiva, estatísticas, modos Sobrevivência/Torneio/Diário e perigos de cenário."
+ "sha256": "46bb099ed3204b73a5bf7a86f93975fe98e39cde7fbaffb0cabafa70f2c1f79c",
+ "notes": "4.4: Modo Treino, 7 novos lutadores, agarrão e esquiva, modos Sobrevivência/Torneio/Diário, perigos de cenário, replay, música por cenário, galeria de skins e botões de toque ajustáveis."
 }
