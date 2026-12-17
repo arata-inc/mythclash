@@ -683,6 +683,37 @@ function muscle(g,a,b,w0,w1,w2,hex,pk,bias){
   g.fillStyle=v.gr;g.beginPath();g.moveTo(...top[0]);for(const q of top)g.lineTo(...q);for(let i=N;i>=0;i--)g.lineTo(...bot[i]);g.closePath();g.fill();
   disc(g,a[0],a[1],w0*.92,v.gr);disc(g,b[0],b[1],w2*.92,v.gr);
 }
+const MUSC=['zeus','thor','oni','minotaur','anubis','hades','alexander','odin','monster','krampus'];
+function muscArm(g,s,e,h,ca,cf){
+  const ux=e[0]-s[0],uy=e[1]-s[1],ul=Math.hypot(ux,uy)||1,ex=ux/ul,ey=uy/ul,fx=h[0]-e[0],fy=h[1]-e[1],fl=Math.hypot(fx,fy)||1;
+  let nx=-ey,ny=ex;if(nx*fx+ny*fy+.3*nx*fl<0){nx=-nx;ny=-ny}
+  const ang=Math.atan2(uy,ux),pt=(t,o)=>[s[0]+ux*t+nx*o,s[1]+uy*t+ny*o];
+  const fa=Math.atan2(fy,fx),fp=(t,o)=>[e[0]+fx*t+nx*o,e[1]+fy*t+ny*o];
+  const blob=(c,rx,ry,r,col,al)=>{g.save();g.translate(c[0],c[1]);g.rotate(r);g.globalAlpha=al;g.fillStyle=col;g.beginPath();g.ellipse(0,0,rx,ry,0,0,7);g.fill();g.restore()};
+  const sh=tone(ca,-.42),hi=tone(ca,.2);
+  blob(pt(.5,-4.2),ul*.3,5.6,ang,tone(ca,-.14),.9);
+  blob(pt(.4,4.6),ul*.3,6.6,ang,tone(ca,.06),1);
+  blob(pt(.36,6.2),ul*.17,3.2,ang,hi,.75);
+  blob(pt(.1,0),ul*.27,10.4,ang+.2,tone(ca,.1),1);
+  line(g,[pt(.14,-9),pt(.3,-3),pt(.4,0)],1.3,sh);line(g,[pt(.15,8),pt(.3,4),pt(.4,.6)],1.2,sh);
+  line(g,[pt(.5,-.4),pt(.62,2.4),pt(.8,3)],1,sh);
+  line(g,[pt(.42,-9),pt(.6,-6.5),pt(.76,-4)],1.1,sh);
+  blob(fp(.22,4),fl*.3,5,fa,tone(cf,.1),1);
+  blob(fp(.34,-3.2),fl*.3,3.6,fa,tone(cf,-.12),.8);
+  line(g,[fp(.12,-.5),fp(.4,1.2),fp(.75,.4)],.9,tone(cf,-.46));
+  line(g,[fp(.3,-3.2),fp(.6,-2.4),fp(.86,-1)],.8,tone(cf,.26))
+}
+function muscTorso(g,P,l,sh,hl){
+  const q=(a,b,c,d,e,f,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(...P(a,b));g.quadraticCurveTo(...P(c,d),...P(e,f));g.stroke()};
+  q(l-1,5,l-6,22,l-20,16,sh,2);
+  q(l-2,6,l-6,18,l-13,16,hl,2.8);
+  q(l+4,-1,l+8,8,l+3,17,sh,1);
+  for(let k=0;k<3;k++)q(l*.68-k*6,5,l*.66-k*6,10,l*.62-k*6-1,14,sh,1.1);
+  q(l*.58,13,l*.34,12.5,l*.12,12,sh,1.1);
+  for(const a of [.52,.4,.28])q(l*a,7,l*a,12,l*a-.6,17,sh,1.1);
+  for(const a of [.58,.46,.34]){g.fillStyle=hl;g.beginPath();g.ellipse(...P(l*a,14.5),3.2,1.8,0,0,7);g.fill()}
+  q(l*.1,15,l*.04,9,l*.1,3,sh,1.2)
+}
 function mdef(g,a,b,off,t0,t1,hex,k){
   const v=volume(g,a,b,5,hex),p=t=>[a[0]+(b[0]-a[0])*t+v.nx*off,a[1]+(b[1]-a[1])*t+v.ny*off];
   g.save();g.globalAlpha=.55;g.strokeStyle=tone(hex,k);g.lineWidth=1;g.lineCap='round';g.beginPath();g.moveTo(...p(t0));g.quadraticCurveTo(...[(p(t0)[0]+p(t1)[0])/2+v.nx*off*.6,(p(t0)[1]+p(t1)[1])/2+v.ny*off*.6],...p(t1));g.stroke();g.restore();
@@ -936,7 +967,7 @@ function skBody(g,id,hip,chest,sf,sb,t){
 }
 
 function head0(g,id,L,h,t){
-  const [x,y]=h,skin=L.skin;
+  const [x,y]=h,skin=L.skin,FF=id==='medusa'||id==='mulan'||id==='valkyrie';
   if(id==='anubis'){
     poly(g,[[x-14,y-4],[x-22,y+22],[x-6,y+18]],tone('#1f4f86',0));
     poly(g,[[x-10,y-12],[x-14,y-42],[x-2,y-18]],tone('#1a161e',0));poly(g,[[x-2,y-16],[x+2,y-44],[x+8,y-13]],tone('#332c3a',0));
@@ -1021,30 +1052,32 @@ function head0(g,id,L,h,t){
   if(id==='zeus')poly(g,[[x-4,y-18],[x-22,y-8],[x-25,y+18],[x-12,y+24],[x-6,y+4]],tone('#d8d8dc',-.08));
   const gr=g.createRadialGradient(x+5,y-6,2,x,y,24);gr.addColorStop(0,tone(skin,.18));gr.addColorStop(.6,tone(skin,0));gr.addColorStop(1,tone(skin,-.55));
   /* crânio, testa, nariz e queixo */
-  g.fillStyle=gr;g.beginPath();g.moveTo(x-12,y+6);g.bezierCurveTo(x-18,y-22,x+12,y-23,x+13,y-6);g.lineTo(x+18,y+3);g.lineTo(x+13,y+5);g.lineTo(x+13,y+12);g.quadraticCurveTo(x+10,y+19,x+1,y+16);g.lineTo(x-8,y+12);g.closePath();g.fill();
-  disc(g,x-4,y+1,3.5,tone(skin,-.3));
+  g.fillStyle=gr;g.beginPath();
+  if(FF){g.moveTo(x-12,y+6);g.bezierCurveTo(x-18,y-22,x+11,y-24,x+13,y-7);g.quadraticCurveTo(x+13.7,y-3.6,x+13,y-1.6);g.lineTo(x+16.4,y+3.4);g.quadraticCurveTo(x+16.8,y+4.7,x+14,y+5.3);g.lineTo(x+14.1,y+7);g.quadraticCurveTo(x+15.4,y+8.2,x+14.2,y+9.4);g.quadraticCurveTo(x+13.4,y+9.9,x+14.2,y+10.9);g.quadraticCurveTo(x+14.4,y+12.5,x+12.2,y+13.1);g.quadraticCurveTo(x+11.6,y+14.6,x+11,y+16.2);g.quadraticCurveTo(x+8.6,y+19,x+2.6,y+17);g.lineTo(x-8,y+12);g.closePath()}
+  else{g.moveTo(x-12,y+6);g.bezierCurveTo(x-18,y-22,x+12,y-23,x+13,y-6);g.lineTo(x+18,y+3);g.lineTo(x+13,y+5);g.lineTo(x+13,y+12);g.quadraticCurveTo(x+10,y+19,x+1,y+16);g.lineTo(x-8,y+12);g.closePath()}
+  g.fill();
+  disc(g,x-4,y+1,FF?2.4:3.5,FF?tone(skin,-.14):tone(skin,-.3));
   line(g,[[x+3,y-6],[x+13,y-4]],2.6,tone(skin,-.7));
-  const glow=id==='dracula'||id==='medusa'||id==='hades'||id==='oni'||id==='mummy';
+  const glow=id==='dracula'||id==='hades'||id==='oni'||id==='mummy';
   if(glow){g.shadowColor='#ff3020';g.shadowBlur=8}
   line(g,[[x+7,y-1.5],[x+11,y-1]],2.4,glow?'#ff5040':'#120c0a');g.shadowBlur=0;
-  line(g,[[x+7,y+10],[x+13,y+9]],1.6,tone(skin,-.65));
+  line(g,[[x+7,y+10],[x+13,y+9]],FF?.5:1.6,tone(skin,-.65));
 
   {const sk=skin,dk=tone(sk,-.62);
-   if(!glow){g.fillStyle='#efe8dc';g.beginPath();g.ellipse(x+9.3,y-1.4,3.5,2.1,0,0,7);g.fill();
-     disc(g,x+10.6,y-1.4,1.7,id==='thor'||id==='odin'||id==='loki'||id==='valkyrie'?'#3f6f9a':id==='medusa'?'#c9a020':'#3a2616');disc(g,x+10.8,y-1.4,.9,'#0c0806');disc(g,x+11.3,y-2,.45,'#fff')}
+   if(!glow){g.fillStyle='#efe8dc';g.beginPath();g.ellipse(x+9.3,y-1.4,FF?3.9:3.5,FF?2.5:2.1,0,0,7);g.fill();
+     disc(g,x+10.6,y-1.4,FF?2.1:1.7,id==='thor'||id==='odin'||id==='loki'||id==='valkyrie'?'#3f6f9a':id==='medusa'?'#c9a020':'#3a2616');(id==='medusa'?(g.fillStyle='#0c0806',g.beginPath(),g.ellipse(x+10.8,y-1.4,.55,1.6,0,0,7),g.fill()):disc(g,x+10.8,y-1.4,.9,'#0c0806'));disc(g,x+11.3,y-2,.45,'#fff')}
    line(g,[[x+5.6,y-2.9],[x+9,y-3.5],[x+12.6,y-2.4]],1.3,dk);line(g,[[x+6,y-.3],[x+12,y-.2]],.7,tone(sk,-.35));
-   g.fillStyle='rgba(190,70,60,.13)';g.beginPath();g.ellipse(x+4.5,y+5.5,4.5,3,0,0,7);g.fill();
+   g.fillStyle='rgba(190,70,60,.13)';g.beginPath();g.ellipse(x+4.5,y+5.5,FF?3.2:4.5,FF?1.9:3,0,0,7);g.fill();
    line(g,[[x+11.5,y-3.5],[x+16,y+2.5]],1.1,tone(sk,.22));disc(g,x+14.2,y+3,1,dk);
    g.fillStyle=tone(sk,-.18);g.beginPath();g.ellipse(x+10.5,y+11.6,3.2,1.3,0,0,7);g.fill();
    g.strokeStyle='rgba(20,6,4,.32)';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(x-7,y+11.5);g.quadraticCurveTo(x-1,y+16,x+9,y+14.5);g.stroke();
-   g.strokeStyle=dk;g.lineWidth=.9;g.beginPath();g.arc(x-4,y+1,1.9,-1.2,2.2);g.stroke();
+   g.strokeStyle=dk;g.lineWidth=.9;g.beginPath();g.arc(x-4,y+1,FF?1.3:1.9,-1.2,2.2);g.stroke();
    if(['zeus','odin','quixote','vlad','arthur'].includes(id)){line(g,[[x+1,y-11],[x+10,y-10.5]],.9,tone(sk,-.4));line(g,[[x+3,y-8.5],[x+10,y-8]],.8,tone(sk,-.35))}}
-  if(id==='medusa'||id==='mulan'){line(g,[[x+7,y-3.5],[x+12,y-5.5]],1.5,'#140c0a');line(g,[[x+7.5,y+10],[x+13,y+9.2]],2.4,tone('#b03a48',0))}
   if(id==='medusa'||id==='mulan'||id==='valkyrie'){
-    line(g,[[x+11.8,y-2.8],[x+14.4,y-4.6]],1.3,'#140c0a');line(g,[[x+10,y-3.2],[x+11.8,y-5]],1,'#140c0a');line(g,[[x+5.6,y-2.9],[x+3.6,y-4.3]],1.1,'#140c0a');
-    g.fillStyle='rgba(235,95,115,.26)';g.beginPath();g.ellipse(x+4.5,y+5.5,5,3.4,0,0,7);g.fill();
-    g.fillStyle=id==='valkyrie'?'#b8505c':'#c4485a';g.beginPath();g.ellipse(x+10.8,y+10.8,4,2,0,0,7);g.fill();
-    g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x+10.5,y+10,1.8,.7,0,0,7);g.fill();
+    g.strokeStyle='#140c0a';g.lineWidth=1.5;g.lineCap='round';g.beginPath();g.moveTo(x+5.4,y-1.4);g.quadraticCurveTo(x+9.4,y-4.6,x+13.2,y-1.8);g.stroke();line(g,[[x+13,y-2],[x+14.8,y-3.4]],1.1,'#140c0a');line(g,[[x+11.6,y-3],[x+12.9,y-4.4]],.9,'#140c0a');
+    g.fillStyle='rgba(235,110,120,.16)';g.beginPath();g.ellipse(x+5.6,y+5.2,3.4,2,0,0,7);g.fill();
+    g.fillStyle=id==='valkyrie'?'#b8505c':'#c4485a';g.beginPath();g.ellipse(x+11.7,y+8.1,2.1,1.1,.12,0,7);g.fill();g.beginPath();g.ellipse(x+11.5,y+11.1,2.1,1.3,.08,0,7);g.fill();
+    line(g,[[x+9,y+9.6],[x+13.2,y+9.7]],.7,tone('#5a1a24',0));g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x+11.6,y+10.7,1,.4,0,0,7);g.fill();
     line(g,[[x+3,y-6],[x+13,y-4]],3,tone(skin,.04));
     g.strokeStyle='#1a1010';g.lineWidth=1;g.lineCap='round';g.beginPath();g.moveTo(x+6,y-5.6);g.quadraticCurveTo(x+9.5,y-8.4,x+13,y-6.2);g.stroke()}
   if(id==='vlad'){poly(g,[[x+6,y+9],[x+16,y+6],[x+24,y+15],[x+15,y+11],[x+8,y+12]],tone('#14090a',0));
@@ -1218,8 +1251,8 @@ function drawFighter(g,c,p){
   const{j,ext,kind,t,st,wa}=pose(p,c.id),L=(RC&&RC.look)?Object.assign({},LOOK[c.id],RC.look):LOOK[c.id],id=c.id,{hip,chest}=j;
   const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:1,fl=FEM?.8:1;
   const sf=FEM?add(chest,7,-7):add(chest,10,-9),sb=FEM?add(chest,-8,-9):add(chest,-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
-  const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex;
-    muscle(g,s,e,10.5*fm,10.8*fm,6.4*fm,d(L.arm),.36);disc(g,s[0]+1,s[1]-1,10.2*fm,tone(d(L.arm),.12));muscle(g,e,h,7*fm,8*fm,4*fm,d(L.fore),.24);mdef(g,s,e,3,.2,.72,d(L.arm),-.42);mdef(g,s,e,-4,.1,.35,d(L.arm),.25);mdef(g,e,h,2.5,.18,.78,d(L.fore),-.4);mdef(g,e,h,-3,.1,.5,d(L.fore),.22);disc(g,e[0],e[1],3.2*fm,tone(d(L.arm),.1));
+  const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex,mk=MUSC.includes(id)?1.14:1;
+    muscle(g,s,e,10.5*fm*mk,10.8*fm*mk,6.4*fm*mk,d(L.arm),.36);disc(g,s[0]+1,s[1]-1,10.2*fm,tone(d(L.arm),.12));muscle(g,e,h,7*fm*mk,8*fm*mk,4*fm,d(L.fore),.24);mdef(g,s,e,3,.2,.72,d(L.arm),-.42);mdef(g,s,e,-4,.1,.35,d(L.arm),.25);mdef(g,e,h,2.5,.18,.78,d(L.fore),-.4);mdef(g,e,h,-3,.1,.5,d(L.fore),.22);disc(g,e[0],e[1],3.2*fm,tone(d(L.arm),.1));if(mk>1)muscArm(g,s,e,h,d(L.arm),d(L.fore));
     if(L.fore!==L.arm)line(g,[mix(e,h,.82),mix(e,h,.7)],12,tone(d(L.fore),.35));
     if(!open)fist(g,h,e,d(L.skin))};
   const leg=(a,k,f,dim)=>{const d=hex=>dim?tone2(hex):hex;
@@ -1282,7 +1315,7 @@ function drawFighter(g,c,p){
     if(!['zeus','hercules','anubis','oni','minotaur','monster'].includes(id))for(const a of [.5,.36,.22])line(g,[P(l*a,3),P(l*a,12)],1.5,sh);
     for(const q of [.6,.5,.4])line(g,[P(l*q,17),P(l*q-4,22)],1.2,sh);
     line(g,[P(l*.2,6),P(8,2)],1.2,sh);line(g,[P(l*.2,-6),P(8,-2)],1.2,sh);line(g,[P(l*.84,1),P(l*.2,3)],.9,hl);
-    line(g,[P(l*.3,-12),P(l*.34,-3)],1.3,sh)}else{const sh='rgba(0,0,0,.26)',hl='rgba(255,255,255,.10)';
+    line(g,[P(l*.3,-12),P(l*.34,-3)],1.3,sh);if(MUSC.includes(id))muscTorso(g,P,l,sh,hl)}else{const sh='rgba(0,0,0,.26)',hl='rgba(255,255,255,.10)';
     line(g,[P(l+8,2),P(l*.8,7),P(l*.8,16)],1.3,sh);line(g,[P(l*.82,5),P(l*.1,5)],1,sh);line(g,[P(l+9,-12),P(l*.88,-4)],1.2,sh);
     line(g,[P(l*.9,6),P(l*.3,6)],.8,hl);line(g,[P(l*.55,-10),P(l*.5,-2),P(l*.55,6)],1,sh);line(g,[P(l*.3,10),P(l*.22,18)],1,sh)}}
   if(id==='zeus'){line(g,[P(l-12,22),P(l-17,8),P(l-6,-2)],2,dark);for(const a of [.52,.38,.24])line(g,[P(l*a,2),P(l*a,11)],1.8,dark);line(g,[P(l*.62,7),P(4,7)],1.6,dark);
