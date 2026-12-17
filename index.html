@@ -584,7 +584,7 @@ const CHARS=[
  {id:'musashi',name:'Miyamoto Musashi',desc:'Duas espadas. Ao bloquear, contra-ataca e atordoa. Especial: corte relâmpago.',speed:4.8,power:1.02,reach:118},
  {id:'anansi',name:'Anansi, a Aranha',desc:'Trapaceiro com bastão. Especial: teia que prende o rival.',speed:4.9,power:.95,reach:96},
  {id:'cleo',name:'Cleópatra',desc:'Khopesh e serpentes. Os golpes envenenam o rival. Especial: serpentes.',speed:4.4,power:.95,reach:98},
- {id:'leonidas',name:'Leónidas',desc:'Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa a lança.',speed:3.9,power:1.12,reach:116},
+ {id:'leonidas',name:'Leónidas',desc:'Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.',speed:3.9,power:1.12,reach:116},
  {id:'quetz',name:'Quetzalcóatl',desc:'Dragão emplumado, chefe. Especial: voa e lança fogo.',speed:4.6,power:1.05,reach:104,size:1.25,hp:260,boss:true}
 ];
 const BASE_HP=120;
@@ -1361,7 +1361,7 @@ function drawFighter(g,c,p){
 
   if(id==='quetz'){drawDragon(g,{j,kind,ext,t,st});petrified=false;RC=null;return}
   /* escudo do Alexandre: última camada, atrás de tudo (mesma posição de antes) */
-  if(id==='alexander'||id==='leonidas'){const AX0=id==='alexander'&&kind==='special'&&ext>0,q=AX0?[j.bh[0]+27+10*ext,j.bh[1]-3]:[j.bh[0]+16,j.bh[1]+1],rs=AX0?1.12:1;
+  if((id==='alexander'||id==='leonidas')&&!(id==='leonidas'&&p.noSh)){const AX0=id==='alexander'&&kind==='special'&&ext>0,q=AX0?[j.bh[0]+27+10*ext,j.bh[1]-3]:[j.bh[0]+16,j.bh[1]+1],rs=AX0?1.12:1;
     g.save();g.translate(q[0],q[1]);g.scale(rs,rs);
     if(id==='leonidas'){disc(g,0,0,25,tone('#2a1a10',0));disc(g,0,0,22,tone('#9a7a2a',0));disc(g,0,0,18,tone('#a81c24',0));line(g,[[-8,10],[0,-10],[8,10]],3.4,tone('#f4f4f8',0));g.restore()}else{
     disc(g,0,0,25,tone('#2a1a10',0));disc(g,0,0,22,tone('#b8862c',0));disc(g,0,0,15,tone('#d8a838',0));
@@ -1576,7 +1576,7 @@ function drawFighter(g,c,p){
     if(id==='musashi'){line(g,[[-14,0],[10,0]],5,tone('#14141a',0));for(let x2=-12;x2<8;x2+=5)line(g,[[x2,-3],[x2+3,3]],1.2,tone('#d8d0b8',0));disc(g,11,0,6,tone('#8a6a2a',0));poly(g,[[13,-3],[60,-4.4],[100,-8],[108,-5],[60,2],[13,3]],tone('#e8eff6',0));line(g,[[15,0],[60,-1.4],[100,-5.4]],1.2,tone('#9aa6b4',0))}
     if(id==='anansi'){line(g,[[-22,0],[84,0]],4.4,tone('#6a4a2a',0));for(let i=0;i<5;i++)disc(g,-14+i*21,0,2.4,tone('#d0702a',0));disc(g,86,0,5.4,tone('#d0702a',0));disc(g,86,0,2.4,tone('#1c1410',0));for(const a of [-1.2,-.5,.5,1.2])line(g,[[86,0],[86+Math.cos(a)*11,Math.sin(a)*11]],1.6,tone('#1c1410',0))}
     if(id==='cleo'){line(g,[[-14,0],[8,0]],5,tone('#c9a030',0));disc(g,-15,0,3.6,tone('#3aa8d0',0));poly(g,[[10,-3.4],[40,-4.4],[62,-13],[72,-30],[79,-25],[73,-7],[58,3],[32,4.4],[10,3.4]],tone('#e8c85a',0));line(g,[[12,-2],[40,-3],[62,-11],[72,-28]],1.4,tone('#fff2b0',0))}
-    if(id==='leonidas'&&!(kind==='special'&&ext>.3)){line(g,[[-34,0],[96,0]],5,tone('#7a5a2a',0));poly(g,[[94,-7],[122,0],[94,7]],tone('#c3cdd8',0));line(g,[[95,0],[118,0]],1.2,tone('#f0f4f8',0));disc(g,-34,0,3.6,tone('#9a7a2a',0))}
+    if(id==='leonidas'){line(g,[[-34,0],[96,0]],5,tone('#7a5a2a',0));poly(g,[[94,-7],[122,0],[94,7]],tone('#c3cdd8',0));line(g,[[95,0],[118,0]],1.2,tone('#f0f4f8',0));disc(g,-34,0,3.6,tone('#9a7a2a',0))}
     if(id==='quetz'){line(g,[[-16,0],[66,0]],7,tone('#6a4a22',0));for(let x2=24;x2<=62;x2+=9)for(const s2 of [-1,1])poly(g,[[x2,s2*3],[x2+4,s2*10],[x2+7,s2*3]],tone('#14141c',0));disc(g,-17,0,4,tone('#d8b040',0))}
     if(id==='loki'){line(g,[[-14,0],[12,0]],5,tone('#2a1a10',0));line(g,[[12,-11],[12,11]],4,tone('#c99c36',0));
       g.shadowColor='#7cff9a';g.shadowBlur=9;poly(g,[[14,-4],[62,-3],[80,0],[62,3],[14,4]],tone('#cfeadb',0));g.shadowBlur=0;line(g,[[16,0],[70,0]],1.3,tone('#5a8a6a',0))}
@@ -2147,7 +2147,7 @@ function special(f,o){
   if(id==='musashi'){f.vx=d*14;shot({kind:'bash',x:f.x+d*50,y:f.y-95,vx:d*14,life:12,r:34,dmg:16,stun:20,push:10});beep(900,.12,'sawtooth',.1,-500)}
   if(id==='anansi'){shot({kind:'root',web:1,x:o.x,vx:0,y:0,delay:24,life:14,dmg:12,stun:70,push:2,r:40})}
   if(id==='cleo'){[0,14].forEach(w=>shot({kind:'snake',vx:d*5,y:FLOOR-14,r:16,dmg:8,stun:18,push:3,low:true,delay:w}));beep(1400,.2,'sawtooth',.06,-300)}
-  if(id==='leonidas'){shot({kind:'arrow',spear:1,vx:d*17,y:f.y-104,r:12,dmg:20,stun:28,push:12});beep(260,.25,'sawtooth',.12,-200)}
+  if(id==='leonidas'){shot({kind:'shield',trample:1,vx:d*15,y:f.y-100,r:24,dmg:8,stun:80,push:4});f.noSh=110;beep(300,.25,'square',.12,-120)}
   if(id==='quetz'){f.vy=-15;f.vx=d*7;shot({kind:'fire',vx:d*10,y:f.y-100,r:20,dmg:13,stun:22,push:6});beep(300,.4,'triangle',.1,500)}
   if(id==='thor')shot({kind:'hammer',vx:d*11,y:f.y-120,r:22,dmg:19,push:13});
   if(id==='arthur')shot({kind:'holy',vx:d*10,y:f.y-100,r:30,dmg:18});
@@ -2278,6 +2278,10 @@ function step(f,o,i){
     if(!f.hit&&(o.x-f.x)*f.face<f.c.reach&&(o.x-f.x)*f.face>-20&&Math.abs(o.y-f.y)<100)f.hit=damage(f,o,20,14,30,f.face);
     if(!f.dash)f.vx=0;
   }
+  if(f.noSh>0)f.noSh--;
+  if(f.tr>0){f.tr--;if(f.stun>0||f.state==='ko'){f.tr=0}else{f.vx=f.face*13;f.atk=null;f.state='walk';f.t+=1.6;
+    if(!f.trHit&&(o.x-f.x)*f.face<54&&(o.x-f.x)*f.face>-30&&Math.abs(o.y-f.y)<100){f.trHit=true;if(damage(f,o,18,18,50,f.face,true)){o.vy=-11;o.vx=f.face*9;shake=16;freeze=6;beep(70,.5,'square',.16,-30)}f.tr=Math.min(f.tr,6)}}
+    if(!f.tr)f.vx=0}
   f.x+=f.vx;
   if((f.stun>0||f.atk||f.state==='block'||f.state==='ko')&&ground&&!f.dash)f.vx*=.8;
   f.vy+=DR(1)?.45:.85;f.y+=f.vy;
@@ -2401,6 +2405,7 @@ function update(){
       if(damage(s.owner,o,s.dmg,s.push,s.stun,dir,s.low)){
         if(s.launch&&!blocked){o.vx=dir*s.launch[0];o.vy=-s.launch[1];shake=16;freeze=6}
         if(s.heal&&!blocked)s.owner.hp=Math.min(s.owner.max,s.owner.hp+s.heal);
+        if(s.trample&&!blocked){s.owner.tr=75;s.owner.trHit=false;s.owner.noSh=0;o.stun=Math.max(o.stun,80)}
         if(s.kind==='gaze'&&!blocked){o.stone=true;o.ice=FX(s.owner)==='iceM'}
         if(s.devour&&!blocked){const T=o.c.boss?150:210;o.devour=T;o.dmax=T;o.stone=true;o.ice=FX(s.owner)==='iceM';o.stun=T+2;o.atk=null;o.dash=0;o.vx=0;shake=12;freeze=6;beep(130,.5,'sawtooth',.14,-60)}
         if(s.pull&&!blocked){o.pull=16}
@@ -2728,7 +2733,7 @@ function render(){
     if(f.state==='ko'||f.down>0){g.translate(78,-18);g.rotate(-Math.PI/2)}
     if(f.devour>0)g.globalAlpha=Math.max(.45,.5+.5*f.devour/(f.dmax||210));
     LF=f.face;SLOT=D3&&f.state!=='ko'&&!(f.down>0)?i:-1;if(SLOT<0)SCV[i]=false;
-    sprite(g,f.c,{t:f.t,state:f.state,atk:f.atk,at:f.at,gun:f.gun,stone:f.stone,ice:f.ice,skin:f.skin,rod:(f.rodAt!==undefined&&frame-f.rodAt<2)?f.rodLen:0},f.flash>0?'#ffffff':'rgba(255,150,90,.75)');SLOT=-1;
+    sprite(g,f.c,{t:f.t,state:f.state,atk:f.atk,at:f.at,gun:f.gun,noSh:f.noSh>0,stone:f.stone,ice:f.ice,skin:f.skin,rod:(f.rodAt!==undefined&&frame-f.rodAt<2)?f.rodLen:0},f.flash>0?'#ffffff':'rgba(255,150,90,.75)');SLOT=-1;
     g.restore();
     {const cdv=f.c.id==='napoleon'&&f.gun&&f.gunCd>0?f.gunCd/(f.gunMx||60):f.c.id==='krampus'&&f.spCd>0?f.spCd/300:0;
      if(cdv>0){const bx=f.x,by=Math.max(96,f.y-215*(f.c.size||1)-22);g.fillStyle='rgba(0,0,0,.65)';g.fillRect(bx-25,by,50,7);g.fillStyle=cdv>.01?'#ffd060':'#9cff9c';g.fillRect(bx-24,by+1,48*(1-cdv),5)}}
@@ -2826,6 +2831,7 @@ function render(){
       if(s.kind==='dagger'){g.shadowColor='#7cff9a';poly(g,[[s.x-12*d,s.y-3],[s.x+16*d,s.y],[s.x-12*d,s.y+3]],'#d8f0e0');line(g,[[s.x-14*d,s.y],[s.x-24*d,s.y]],4,'#c99c36')}
       if(s.kind==='gungnir'){g.shadowColor='#ffe36b';line(g,[[s.x-d*90,s.y],[s.x,s.y]],6,'#7a5a2a');poly(g,[[s.x,s.y-11],[s.x+d*36,s.y],[s.x,s.y+11]],'#f0d070');disc(g,s.x-d*30,s.y,3,'#fff6c0')}
       if(s.kind==='raven'){g.shadowColor='#8aa0ff';const fl=Math.sin(frame/2.2)*13;poly(g,[[s.x,s.y],[s.x-d*10,s.y-fl-14],[s.x-d*26,s.y-fl*.6],[s.x-d*12,s.y+4]],'#0c0c18');poly(g,[[s.x,s.y],[s.x+d*18,s.y+3],[s.x,s.y+9],[s.x-d*14,s.y+8]],'#14142a');poly(g,[[s.x+d*18,s.y+3],[s.x+d*28,s.y+5],[s.x+d*18,s.y+7]],'#e0b030');disc(g,s.x+d*7,s.y+2,1.8,'#9fd0ff')}
+      if(s.kind==='shield'){g.shadowColor='#ffd060';g.save();g.translate(s.x,s.y);g.rotate(frame*.45*d);disc(g,0,0,25,'#2a1a10');disc(g,0,0,22,'#9a7a2a');disc(g,0,0,18,'#a81c24');line(g,[[-8,10],[0,-10],[8,10]],3.4,'#f4f4f8');g.restore();line(g,[[s.x-d*30,s.y],[s.x-d*60,s.y]],3,'rgba(255,220,120,.5)')}
       if(s.kind==='bash'){g.shadowColor='#ffd060';g.save();g.translate(s.x,s.y);g.scale(d,1);
         for(let i=0;i<3;i++){g.strokeStyle=`rgba(255,220,120,${.5-i*.14})`;g.lineWidth=9-i*2.5;g.beginPath();g.arc(-16-i*14,0,52+i*10,-1,1);g.stroke()}
         g.restore()}
@@ -3838,7 +3844,7 @@ PATES.push([/^Onda (\d+)$/,m=>`Oleada ${m[1]}`],[/^Onda (\d+) vencida!$/,m=>`¡O
 function DICT_DOT(s){const D=DIC();return D[s]!==undefined?D[s]+'.':(D[s+'.']!==undefined?D[s+'.']:null)}
 Object.assign(EN,{'Música':'Music','Tamanho dos botões de toque':'Touch button size','Pequeno':'Small','Médio':'Medium','Grande':'Large','Galeria':'Gallery','Galeria de skins':'Skin gallery','Replay':'Replay','Parar replay':'Stop replay','Sobrevivente':'Survivor','Vença 10 ondas na Sobrevivência.':'Clear 10 waves in Survival.','Campeão do Torneio':'Tournament Champion','Vença um Torneio de 8.':'Win an 8-fighter Tournament.','Desafiante Diário':'Daily Challenger','Conclua o Desafio diário 3 dias seguidos.':'Complete the Daily Challenge 3 days in a row.'});Object.assign(ES,{'Música':'Música','Tamanho dos botões de toque':'Tamaño de los botones táctiles','Pequeno':'Pequeño','Médio':'Mediano','Grande':'Grande','Galeria':'Galería','Galeria de skins':'Galería de skins','Replay':'Repetición','Parar replay':'Parar repetición','Sobrevivente':'Superviviente','Vença 10 ondas na Sobrevivência.':'Supera 10 oleadas en Supervivencia.','Campeão do Torneio':'Campeón del Torneo','Vença um Torneio de 8.':'Gana un Torneo de 8.','Desafiante Diário':'Retador Diario','Conclua o Desafio diário 3 dias seguidos.':'Completa el Desafío diario 3 días seguidos.'});
 Object.assign(EN,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Feathered dragon, boss. Special: flies and breathes fire.','Caçador de Dragões':'Dragon Hunter','Derrote Quetzalcóatl.':'Defeat Quetzalcoatl.'});Object.assign(ES,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Dragón emplumado, jefe. Especial: vuela y lanza fuego.','Caçador de Dragões':'Cazador de Dragones','Derrote Quetzalcóatl.':'Derrota a Quetzalcóatl.'});
-Object.assign(EN,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Viking king with an axe. The less health he has, the more damage he deals. Special: charge.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa a lança.':'Spear and shield. Blocks almost all damage. Special: throws his spear.'});Object.assign(ES,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Rey vikingo con hacha. Cuanta menos vida tiene, más daño causa. Especial: embestida.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa a lança.':'Lanza y escudo. Bloquea casi todo el daño. Especial: lanza su lanza.'});
+Object.assign(EN,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Viking king with an axe. The less health he has, the more damage he deals. Special: charge.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Spear and shield. Blocks almost all damage. Special: throws his shield, stuns and runs the rival down.'});Object.assign(ES,{'Rei viking de machado. Quanto menos vida tem, mais dano causa. Especial: investida.':'Rey vikingo con hacha. Cuanta menos vida tiene, más daño causa. Especial: embestida.','Lança e escudo. Bloqueia quase todo o dano. Especial: arremessa o escudo, atordoa e atropela o rival.':'Lanza y escudo. Bloquea casi todo el daño. Especial: lanza su escudo, aturde y arrolla al rival.'});
 Object.assign(ES,{'Cores do menu':'Colores del menú','Cores personalizadas':'Colores personalizados','Fundo':'Fondo','Texto':'Texto','Destaque':'Acento','Preto e branco':'Blanco y negro','Clássico':'Clásico','Azul':'Azul','Verde':'Verde','Roxo':'Morado','Vermelho':'Rojo','Claro':'Claro','Repor preto e branco':'Restablecer blanco y negro'});
 for(const k in EN)EN_UP[k.toUpperCase()]=EN[k].toUpperCase();for(const k in ES)ES_UP[k.toUpperCase()]=ES[k].toUpperCase();
 const THEMES={
