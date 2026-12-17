@@ -800,10 +800,11 @@ function wield(id,j,kind,ext,st,t){
 /* mão fechada à volta do cabo */
 function grip(g,h,a,hex){
   g.save();g.translate(...h);g.rotate(a);
-  g.fillStyle=tone(hex,-.05);g.beginPath();g.roundRect(-8,-8,16,16,5);g.fill();
-  g.strokeStyle=tone(hex,-.6);g.lineWidth=1;g.stroke();
-  for(const x of [-3.5,.5,4.5])line(g,[[x,-3],[x,7]],1.2,tone(hex,-.55));
-  line(g,[[-6,-6],[3,-8]],4.5,tone(hex,.12));
+  const dk=tone(hex,-.55);
+  g.fillStyle=tone(hex,-.05);g.beginPath();g.roundRect(-8,-6,13,12,5);g.fill();
+  for(let i=0;i<4;i++){const x=-5+i*3.4;g.fillStyle=tone(hex,i%2?-.1:-.02);g.beginPath();g.roundRect(x,-1.5,3.4,9,1.7);g.fill();line(g,[[x+3.4,0],[x+3.4,6.5]],.8,dk)}
+  g.fillStyle=tone(hex,.14);g.beginPath();g.roundRect(-6,-7.6,11,4,2);g.fill();line(g,[[-1,-3.6],[4,-3.6]],.7,dk);
+  line(g,[[-7,-4],[-7,4]],.9,tone(hex,-.3));
   g.restore();
 }
 
@@ -1366,6 +1367,7 @@ function drawFighter(g,c,p){
     const alvo=kind==='light2'?-1.9:.25;
     let a=kind&&kind!=='light3'&&kind!=='special'?rest+(alvo-rest)*ext:rest;
     if(kind==='dive')a=-2.4;if(kind==='sweep')a=.25;if(st==='block')a=-1.55;if(id==='napoleon'&&kind==='special')a=-.04;
+    {const fa=Math.atan2(h[1]-j.fe[1],h[0]-j.fe[0]);let dd=a-fa;dd=Math.atan2(Math.sin(dd),Math.cos(dd));a=fa+Math.max(-.5,Math.min(.5,dd))}
     if(NM){line(g,[add(hip,-9,4),add(hip,-38,40)],6,tone('#2a2a2e',0));line(g,[add(hip,-34,34),add(hip,-38,40)],6.4,tone('#c99c36',0));line(g,[add(hip,-9,4),add(hip,-1,-9)],4.6,tone('#4a2c16',0));line(g,[add(hip,-14,0),add(hip,-2,5)],3.4,tone('#c99c36',0))}
     arm(sf,j.fe,h,false,true);
     g.save();g.translate(...h);g.rotate(a);
