@@ -1,6 +1,6 @@
 {
- "version": "4.3",
+ "version": "4.4",
  "file": "jogo.html",
- "sha256": "a8a65a92c5fb139d69959e3e3c7bc5379c95807304a414d4a6c40048a3065978",
- "notes": "Cores do menu: menu inicial em preto e branco e temas personalizáveis nas Configurações."
+ "sha256": "1a0333afa63ae99adb67fb8be3d22e941f8f95ae81c0a12b5300718090e831a3",
+ "notes": "Modo Treino, barra de cooldown, mosquete do Napoleão mais lento e opção Gráficos 3D removida."
 }
