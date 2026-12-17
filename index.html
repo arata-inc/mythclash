@@ -694,7 +694,7 @@ function muscle(g,a,b,w0,w1,w2,hex,pk,bias){
   g.fillStyle=v.gr;g.beginPath();g.moveTo(...top[0]);for(const q of top)g.lineTo(...q);for(let i=N;i>=0;i--)g.lineTo(...bot[i]);g.closePath();g.fill();
   disc(g,a[0],a[1],w0*.92,v.gr);disc(g,b[0],b[1],w2*.92,v.gr);
 }
-const MUSC=['zeus','thor','oni','minotaur','anubis','hades','alexander','odin','monster','krampus'];
+const MUSC=['zeus','thor','oni','minotaur','anubis','odin','monster','krampus'],LEAN=['hades','napoleon','loki','arthur','alexander','silbon','robin'];let MDOFF=false;
 function muscArm(g,s,e,h,ca,cf){
   const ux=e[0]-s[0],uy=e[1]-s[1],ul=Math.hypot(ux,uy)||1,ex=ux/ul,ey=uy/ul,fx=h[0]-e[0],fy=h[1]-e[1],fl=Math.hypot(fx,fy)||1;
   let nx=-ey,ny=ex;if(nx*fx+ny*fy+.3*nx*fl<0){nx=-nx;ny=-ny}
@@ -726,6 +726,7 @@ function muscTorso(g,P,l,sh,hl){
   q(l*.1,15,l*.04,9,l*.1,3,sh,1.2)
 }
 function mdef(g,a,b,off,t0,t1,hex,k){
+  if(MDOFF)return;
   const v=volume(g,a,b,5,hex),p=t=>[a[0]+(b[0]-a[0])*t+v.nx*off,a[1]+(b[1]-a[1])*t+v.ny*off];
   g.save();g.globalAlpha=.55;g.strokeStyle=tone(hex,k);g.lineWidth=1;g.lineCap='round';g.beginPath();g.moveTo(...p(t0));g.quadraticCurveTo(...[(p(t0)[0]+p(t1)[0])/2+v.nx*off*.6,(p(t0)[1]+p(t1)[1])/2+v.ny*off*.6],...p(t1));g.stroke();g.restore();
 }
@@ -1260,8 +1261,8 @@ function drawFighter(g,c,p){
   }
   petrified=!!p.stone;RC=skinRC(c.id,p.skin||0);SKFX=RC&&RC.fx||'';petIce=!!p.ice;
   const{j,ext,kind,t,st,wa}=pose(p,c.id),L=(RC&&RC.look)?Object.assign({},LOOK[c.id],RC.look):LOOK[c.id],id=c.id,{hip,chest}=j;
-  const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:1,fl=FEM?.8:id==='thor'?1.14:1,TH=id==='thor';
-  const sf=FEM?add(chest,7,-7):add(chest,10,-9),sb=FEM?add(chest,-8,-9):add(chest,-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
+  const FEM=id==='medusa'||id==='mulan'||id==='valkyrie',fm=FEM?.72:LEAN.includes(id)?.84:1,fl=FEM?.8:id==='thor'?1.14:LEAN.includes(id)?.88:1,TH=id==='thor',LN=LEAN.includes(id);MDOFF=LN;
+  const sf=FEM?add(chest,7,-7):add(chest,LN?8:10,-9),sb=FEM?add(chest,-8,-9):add(chest,LN?-10:-12,-11),hf=add(hip,6,2),hb=add(hip,-8,0);
   const arm=(s,e,h,dim,open)=>{const d=hex=>dim?tone2(hex):hex,mk=MUSC.includes(id)?(TH?1.3:1.14):1;
     muscle(g,s,e,10.5*fm*mk,10.8*fm*mk,6.4*fm*mk,d(L.arm),.36);disc(g,s[0]+1,s[1]-1,10.2*fm,tone(d(L.arm),.12));muscle(g,e,h,7*fm*mk,8*fm*mk,4*fm,d(L.fore),.24);mdef(g,s,e,3,.2,.72,d(L.arm),-.42);mdef(g,s,e,-4,.1,.35,d(L.arm),.25);mdef(g,e,h,2.5,.18,.78,d(L.fore),-.4);mdef(g,e,h,-3,.1,.5,d(L.fore),.22);disc(g,e[0],e[1],3.2*fm,tone(d(L.arm),.1));if(mk>1)muscArm(g,s,e,h,d(L.arm),d(L.fore));
     if(L.fore!==L.arm)line(g,[mix(e,h,.82),mix(e,h,.7)],12,tone(d(L.fore),.35));
@@ -1314,14 +1315,15 @@ function drawFighter(g,c,p){
   if(FEM){g.fillStyle=tg;g.beginPath();g.moveTo(...P(-12,-20));g.quadraticCurveTo(...P(l*.42,-4),...P(l-2,-16));g.quadraticCurveTo(...P(l+14,-5),...P(l+10,5));g.quadraticCurveTo(...P(l+3,24),...P(l-17,20));g.quadraticCurveTo(...P(l*.36,3),...P(-12,20));g.closePath();g.fill()}else{
   g.fillStyle=tg;g.beginPath();
   if(TH){g.moveTo(...P(-6,-18));g.quadraticCurveTo(...P(l*.5,-18),...P(l-2,-26));g.quadraticCurveTo(...P(l+22,-8),...P(l+16,8));g.quadraticCurveTo(...P(l+12,32),...P(l*.5,38));g.quadraticCurveTo(...P(l*.12,38),...P(-6,23));g.closePath()}else{
+  if(LN){g.moveTo(...P(-6,-11));g.quadraticCurveTo(...P(l*.5,-11),...P(l-2,-19));g.quadraticCurveTo(...P(l+17,-5),...P(l+12,5));g.quadraticCurveTo(...P(l+6,22),...P(l-18,18));g.quadraticCurveTo(...P(l*.35,8),...P(-6,12));g.closePath()}else{
   g.moveTo(...P(-6,-13));g.quadraticCurveTo(...P(l*.5,-13),...P(l-2,-23));g.quadraticCurveTo(...P(l+20,-6),...P(l+14,6));
-  g.quadraticCurveTo(...P(l+8,28),...P(l-18,22));g.quadraticCurveTo(...P(l*.35,10),...P(-6,15));g.closePath()}g.fill();}
+  g.quadraticCurveTo(...P(l+8,28),...P(l-18,22));g.quadraticCurveTo(...P(l*.35,10),...P(-6,15));g.closePath()}}g.fill();}
   if(FEM){const bc=P(l-12,17);g.fillStyle='rgba(255,235,215,.16)';g.beginPath();g.ellipse(bc[0]+1,bc[1]-2,3.6,2.8,-.5,0,7);g.fill();
     line(g,[P(l-24,20),P(l-19,12)],1.3,'rgba(0,0,0,.28)');line(g,[P(l*.42,-6),P(l*.4,5)],1,'rgba(0,0,0,.18)')}
   muscle(g,P(l+12,0),add(j.head,-3,10),FEM?6.5:10.5,FEM?5.5:9,FEM?5:8.5,L.skin,.5);
   const dark=tone(L.chest,-.55);
   {const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),A=hx(L.chest),B=hx(L.skin),bare=!FEM&&Math.abs(A[0]-B[0])+Math.abs(A[1]-B[1])+Math.abs(A[2]-B[2])<60;
-   if(bare){const sh='rgba(30,10,8,.30)',hl='rgba(255,235,215,.16)';
+   if(bare){const sh=LN?'rgba(30,10,8,.13)':'rgba(30,10,8,.30)',hl=LN?'rgba(255,235,215,.06)':'rgba(255,235,215,.16)';
     line(g,[P(l*.8,3),P(l*.64,10),P(l*.68,20)],1.7,sh);line(g,[P(l*.82,2),P(l*.7,8),P(l*.74,18)],1,hl);
     line(g,[P(l*.84,2),P(l*.18,3)],1.1,sh);
     line(g,[P(l+6,16),P(l*.8,22)],1.6,sh);line(g,[P(l+8,-12),P(l*.9,-2)],3.2,'rgba(255,235,215,.10)');
