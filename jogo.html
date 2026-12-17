@@ -574,7 +574,7 @@ const CHARS=[
  {id:'anansi',name:'Anansi, a Aranha',desc:'Trapaceiro com bastão. Especial: teia que prende o rival.',speed:4.9,power:.95,reach:96},
  {id:'cleo',name:'Cleópatra',desc:'Khopesh e serpentes. Os golpes envenenam o rival. Especial: serpentes.',speed:4.4,power:.95,reach:98},
  {id:'leonidas',name:'Leónidas',desc:'Lança e escudo. Bloqueia quase todo o dano. Especial: escudada que empurra.',speed:3.9,power:1.12,reach:116},
- {id:'quetz',name:'Quetzalcóatl',desc:'A serpente emplumada. Especial: voa e lança fogo.',speed:4.6,power:1.05,reach:104}
+ {id:'quetz',name:'Quetzalcóatl',desc:'Dragão emplumado, chefe. Especial: voa e lança fogo.',speed:4.6,power:1.05,reach:104,size:1.25,hp:260,boss:true}
 ];
 const BASE_HP=120;
 const SK=(n,h,s,l,keep=true)=>({n,h,s,l,keep,key:n+h+s+l+keep});
@@ -1012,6 +1012,7 @@ function skBody(g,id,hip,chest,sf,sb,t){
 
 function head0(g,id,L,h,t){
   const [x,y]=h,skin=L.skin,FF=FEMS.includes(id);
+  if(id==='quetz'){dragonHead(g,x+2,y+2,.1,.9);return}
   if(id==='anubis'){
     poly(g,[[x-14,y-4],[x-22,y+22],[x-6,y+18]],tone('#1f4f86',0));
     poly(g,[[x-10,y-12],[x-14,y-42],[x-2,y-18]],tone('#1a161e',0));poly(g,[[x-2,y-16],[x+2,y-44],[x+8,y-13]],tone('#332c3a',0));
@@ -1289,6 +1290,38 @@ function drawObsidian(g,p){
     line(g,[[-8,-4],[8,-3]],1.4,WK);g.restore()}
   g.restore();
 }
+
+function dragonHead(g,x,y,open,k){k=k||1;g.save();g.translate(x,y);g.scale(k,k);
+  const FC=['#c8372d','#2a6ac0','#3aa860','#d8b040','#c8372d','#2a6ac0'];
+  for(let i=0;i<6;i++){const an=-2.5+i*.34;line(g,[[-4,-6],[-4+Math.cos(an)*30,-6+Math.sin(an)*26]],4.6,tone(FC[i],0))}
+  poly(g,[[-8,6],[10,3+open*3],[27,4+open*12],[26,9+open*12],[4,13+open*3],[-9,12]],tone('#1f6a5a',0));
+  for(const dx of [12,18,24])poly(g,[[dx,4+open*11],[dx+2,-1+open*8],[dx+4,4+open*11]],'#f4ead0');
+  poly(g,[[-12,-2],[-8,-12],[6,-13],[28,-6],[31,0],[8,4],[-6,8]],tone('#2a8a6a',0));
+  for(const dx of [13,19,25])poly(g,[[dx,0],[dx+2,6],[dx+4,0]],'#f4ead0');
+  poly(g,[[-2,-12],[-14,-28],[3,-14]],tone('#d8b040',0));
+  g.shadowColor='#ffd040';g.shadowBlur=8;disc(g,6,-6,2.8,'#ffd84a');g.shadowBlur=0;disc(g,7,-6,1.1,'#1a1210');disc(g,27,-3,1.3,'#0e2a22');
+  g.restore()}
+function claw(g,p,s){for(const a of [-.5,0,.5])line(g,[p,[p[0]+9*s,p[1]+4+a*9]],2.8,'#f4ead0')}
+function drawDragon(g,o){const {j,kind,ext,t,st}=o,hip=j.hip,chest=j.chest,gy=Math.max(j.bf[1],j.ff[1])+2,act=!!kind&&ext>0;
+  const G='#2a8a6a',GD='#1f6a5a',Y='#d8b040',FC=['#c8372d','#2a6ac0','#3aa860','#d8b040'],fl=Math.sin(t/9)*.2;
+  const ws=add(chest,-6,-2);
+  for(let w=1;w>=0;w--)for(let i=0;i<9;i++){const an=-2.95+i*.2+fl*(1+w*.4)+w*.1,len=(80-i*2.5)*(w?.78:1),e=[ws[0]+Math.cos(an)*len,ws[1]+Math.sin(an)*len*.95];line(g,[ws,e],9.4-i*.4,tone(w?GD:FC[i%4],0))}
+  const limb=(a,k,f,w1,w2,col)=>{line(g,[a,k],w1,tone(col,0));line(g,[k,f],w2,tone(col,0));disc(g,k[0],k[1],w1*.55,tone(col,0))};
+  limb(add(hip,-6,0),j.bk,j.bf,14,9,GD);claw(g,j.bf,1);
+  limb(add(chest,-6,6),j.be,j.bh,10,7,GD);claw(g,j.bh,1);
+  const sp=[];for(let i=0;i<=14;i++){const u=i/14;sp.push([hip[0]-4-u*130,hip[1]+12+(gy-hip[1]-16)*Math.min(1,u*1.8)+Math.sin(t/8+u*5)*6*u])}
+  for(let i=14;i>=0;i--)disc(g,sp[i][0],sp[i][1],Math.max(2.6,15-i*.85),tone(i%3?G:GD,0));
+  for(let k=0;k<5;k++){const an=-.9+k*.5;line(g,[sp[14],[sp[14][0]-Math.cos(an)*26,sp[14][1]+Math.sin(an)*20]],4.4,tone(FC[k%4],0))}
+  for(let s=0;s<=9;s++){const q=mix(hip,chest,s/9);disc(g,q[0],q[1],18-s*.35,tone(G,0))}
+  for(let s=0;s<=9;s++){const q=mix(hip,chest,s/9);disc(g,q[0]+9,q[1],7.5,tone(Y,0))}
+  limb(add(hip,4,0),j.fk,j.ff,15,10,G);claw(g,j.ff,1);
+  let hd=add(chest,18,-34);if(st==='block')hd=add(chest,6,-20);if(act)hd=mix(hd,[j.fh[0]+10,j.fh[1]-6],Math.min(1,ext)*.85);
+  const mid=add(chest,-8,-26);
+  for(let s=0;s<=10;s++){const u=s/10,a=(1-u)*(1-u),b=2*u*(1-u),c2=u*u,px=a*chest[0]+b*mid[0]+c2*hd[0],py=a*chest[1]+b*mid[1]+c2*hd[1];
+    if(s>1&&s<9&&s%2==0)line(g,[[px-2,py-2],[px-16,py-12-s]],4,tone(FC[(s/2)%4|0],0));
+    disc(g,px,py,14-s*.5,tone(G,0));disc(g,px+4,py+1,5,tone(Y,0))}
+  limb(add(chest,8,6),j.fe,j.fh,11,8,G);claw(g,j.fh,1);
+  dragonHead(g,hd[0]+6,hd[1],act?1:st==='hit'?.6:.15+.1*Math.sin(t/12),1.3)}
 function drawFighter(g,c,p){
   if(c.obs){drawObsidian(g,p);return}
   if(c.mini||c.tio){
@@ -1312,6 +1345,7 @@ function drawFighter(g,c,p){
     disc(g,k[0]+3,k[1],3.8,tone(d(L.shin),.12));mdef(g,a,k,4,.18,.8,d(L.thigh),-.42);mdef(g,a,k,-5,.12,.55,d(L.thigh),.22);mdef(g,k,f,-3.5,.1,.62,d(L.shin),-.4);mdef(g,k,f,3,.2,.6,d(L.shin),.2);boot(g,f,k,d(L.boot))};
   const tone2=hex=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.substr(i,2),16)*.62).toString(16).padStart(2,'0')).join('');
 
+  if(id==='quetz'){drawDragon(g,{j,kind,ext,t,st});petrified=false;RC=null;return}
   /* escudo do Alexandre: última camada, atrás de tudo (mesma posição de antes) */
   if(id==='alexander'||id==='leonidas'){const AX0=kind==='special'&&ext>0,q=AX0?[j.bh[0]+27+10*ext,j.bh[1]-3]:[j.bh[0]+16,j.bh[1]+1],rs=AX0?1.12:1;
     g.save();g.translate(q[0],q[1]);g.scale(rs,rs);
@@ -1665,7 +1699,7 @@ function paintExtra(){
     st.appendChild(d)})}
 function paintBosses(){
   const box=$('#bosses');box.textContent='';
-  for(const id of ['minotaur','hades','odin','death','chimera','krampus','santa']){
+  for(const id of ['minotaur','hades','odin','death','chimera','quetz','krampus','santa']){
     const i=BOSS(id),b=document.createElement('button'),hidden=!accAll()&&((id==='death'&&!unlocked)||(id==='krampus'&&!kUnlocked)||(id==='santa'&&!santaU));
     b.textContent=hidden?(id==='santa'?'???':id==='krampus'?'??? (vença o Natal)':'??? (vença a Torre)'):CHARS[i].name;b.disabled=hidden;
     b.setAttribute('aria-pressed',bossPick===i);b.onclick=()=>{bossPick=i;paintBosses()};box.appendChild(b);
@@ -3345,7 +3379,7 @@ async function verifyList(raw){
 /* ---------- permissões: lutadores especiais (chefes, minions e Caga Tió) dados pelo criador, por ID ---------- */
 function accAllSk(){try{const u=accUser();return !!(u&&u.sk)}catch(_){return false}}
 function accAll(){try{const u=accUser();return !!(u&&u.al)}catch(_){return false}}
-const GRANTABLE=['minotaur','hades','odin','death','chimera','krampus','santa','mnN','mnF','mnT','tio'];
+const GRANTABLE=['minotaur','hades','odin','death','chimera','quetz','krampus','santa','mnN','mnF','mnT','tio'];
 async function verifyGrant(raw){
   try{
     const t=String(raw||'').replace(/\s+/g,'').split('.');if(t.length!==3||t[0]!=='AL1')return null;
@@ -3402,7 +3436,7 @@ for(const k in EN)EN_UP[k.toUpperCase()]=EN[k].toUpperCase();
  'O tronco de Natal com barretina. Especial: rolo de madeira.':'El tronco de Navidad con su barretina. Especial: rodillo de madera.',
  'Permissão recebida!':'¡Permiso recibido!','Lutadores especiais liberados:':'Luchadores especiales desbloqueados:'};
  Object.assign(EN,e);Object.assign(ES,s);for(const k in e)EN_UP[k.toUpperCase()]=e[k].toUpperCase();for(const k in s)ES_UP[k.toUpperCase()]=s[k].toUpperCase()}
-const BOSSN={minotaur:'Minotauro',hades:'Hades',odin:'Odin',death:'a Morte',chimera:'a Quimera',krampus:'o Krampus',santa:'o Papai Noel'};
+const BOSSN={minotaur:'Minotauro',hades:'Hades',odin:'Odin',death:'a Morte',chimera:'a Quimera',quetz:'Quetzalcóatl',krampus:'o Krampus',santa:'o Papai Noel'};
 const CONQ=[
  {t:'Primeiro Sangue',c:'#ff7a6a',d:'Ganhe a primeira partida.',m:1,g:s=>s.w},
  {t:'Em Chamas',c:'#ff9a3c',d:'Ganhe 3 partidas seguidas.',m:3,g:s=>s.bs},
@@ -3419,6 +3453,7 @@ const CONQ=[
  {t:'Derrubador de Odin',c:'#ffe36b',d:'Derrote Odin.',m:1,g:s=>s.bo.odin?1:0},
  {t:'Vencedor da Morte',c:'#c8d0d8',d:'Derrote a Morte.',m:1,g:s=>s.bo.death?1:0},
  {t:'Domador da Quimera',c:'#ff9a4a',d:'Derrote a Quimera.',m:1,g:s=>s.bo.chimera?1:0},
+ {t:'Caçador de Dragões',c:'#3aa88a',d:'Derrote Quetzalcóatl.',m:1,g:s=>s.bo.quetz?1:0},
  {t:'Campeão da Torre',c:'#ffe27a',d:'Vença a Torre.',m:1,g:s=>s.tw},
  {t:'Feliz Natal',c:'#e8553a',d:'Parta o Caga Tió na fase bónus do modo Natal.',m:1,g:s=>s.cg?1:0},
  {t:'Salvador do Natal',c:'#7be0a0',d:'Derrote o Krampus no modo Natal.',m:1,g:s=>s.bo.krampus?1:0},
@@ -3786,6 +3821,7 @@ PAT.push([/^Onda (\d+)$/,m=>`Wave ${m[1]}`],[/^Onda (\d+) vencida!$/,m=>`Wave ${
 PATES.push([/^Onda (\d+)$/,m=>`Oleada ${m[1]}`],[/^Onda (\d+) vencida!$/,m=>`¡Oleada ${m[1]} superada!`],[/^Fim! Ondas vencidas: (\d+)$/,m=>`¡Fin! Oleadas superadas: ${m[1]}`],[/^Recorde: (\d+) ondas\.$/,m=>`Récord: ${m[1]} oleadas.`],[/^Desafio: (.+)$/,m=>`Desafío: ${tr(m[1])}`],[/^Desafio concluído! Sequência: (\d+)$/,m=>`¡Desafío completado! Racha: ${m[1]}`],[/^Concluído hoje! Sequência: (\d+)\.$/,m=>`¡Hecho hoy! Racha: ${m[1]}.`],[/^Sequência atual: (\d+)\.$/,m=>`Racha actual: ${m[1]}.`],[/^(.+)\.$/,m=>DICT_DOT(m[1])]);
 function DICT_DOT(s){const D=DIC();return D[s]!==undefined?D[s]+'.':(D[s+'.']!==undefined?D[s+'.']:null)}
 Object.assign(EN,{'Música':'Music','Tamanho dos botões de toque':'Touch button size','Pequeno':'Small','Médio':'Medium','Grande':'Large','Galeria':'Gallery','Galeria de skins':'Skin gallery','Replay':'Replay','Parar replay':'Stop replay','Sobrevivente':'Survivor','Vença 10 ondas na Sobrevivência.':'Clear 10 waves in Survival.','Campeão do Torneio':'Tournament Champion','Vença um Torneio de 8.':'Win an 8-fighter Tournament.','Desafiante Diário':'Daily Challenger','Conclua o Desafio diário 3 dias seguidos.':'Complete the Daily Challenge 3 days in a row.'});Object.assign(ES,{'Música':'Música','Tamanho dos botões de toque':'Tamaño de los botones táctiles','Pequeno':'Pequeño','Médio':'Mediano','Grande':'Grande','Galeria':'Galería','Galeria de skins':'Galería de skins','Replay':'Repetición','Parar replay':'Parar repetición','Sobrevivente':'Superviviente','Vença 10 ondas na Sobrevivência.':'Supera 10 oleadas en Supervivencia.','Campeão do Torneio':'Campeón del Torneo','Vença um Torneio de 8.':'Gana un Torneo de 8.','Desafiante Diário':'Retador Diario','Conclua o Desafio diário 3 dias seguidos.':'Completa el Desafío diario 3 días seguidos.'});
+Object.assign(EN,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Feathered dragon, boss. Special: flies and breathes fire.','Caçador de Dragões':'Dragon Hunter','Derrote Quetzalcóatl.':'Defeat Quetzalcoatl.'});Object.assign(ES,{'Dragão emplumado, chefe. Especial: voa e lança fogo.':'Dragón emplumado, jefe. Especial: vuela y lanza fuego.','Caçador de Dragões':'Cazador de Dragones','Derrote Quetzalcóatl.':'Derrota a Quetzalcóatl.'});
 Object.assign(ES,{'Cores do menu':'Colores del menú','Cores personalizadas':'Colores personalizados','Fundo':'Fondo','Texto':'Texto','Destaque':'Acento','Preto e branco':'Blanco y negro','Clássico':'Clásico','Azul':'Azul','Verde':'Verde','Roxo':'Morado','Vermelho':'Rojo','Claro':'Claro','Repor preto e branco':'Restablecer blanco y negro'});
 for(const k in EN)EN_UP[k.toUpperCase()]=EN[k].toUpperCase();for(const k in ES)ES_UP[k.toUpperCase()]=ES[k].toUpperCase();
 const THEMES={
