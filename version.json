@@ -1,6 +1,6 @@
 {
  "version": "4.4",
  "file": "jogo.html",
- "sha256": "3b6207502d3d10a0db20bdb13756da8b5a919e3d50ddd10bd30304e98b8de664",
- "notes": "4.4: Nomes dos finalizadores traduzidos para inglês e espanhol."
+ "sha256": "b0d720868e0b7497df5a5931baa8e55c54101165edd8832895460e42ee7a19bc",
+ "notes": "4.4: O finalizador só acontece no KO que decide a luta."
 }

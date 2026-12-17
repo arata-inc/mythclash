@@ -272,7 +272,7 @@ body.toque #touch div{grid-template-columns:repeat(3,calc(clamp(50px,15vmin,66px
   <div class="opt"><span>Tremor do ecrã</span><button id="oShake" aria-pressed="true">Ligado</button></div>
   <div class="opt"><span>Perigos de cenário</span><button id="oHz" aria-pressed="false">Desligado</button></div>
   <div class="opt"><span>Música</span><button id="oMus" aria-pressed="true">Ligado</button></div>
-  <div class="opt"><span>Finalizadores</span><button id="oFin" aria-pressed="true">Sempre</button></div>
+  <div class="opt"><span>Finalizadores</span><button id="oFin" aria-pressed="true">Ligado</button></div>
   <div class="opt"><span>Tamanho dos botões de toque</span><button id="oTs">Médio</button></div>
   <div class="opt"><span>Dificuldade contra o computador</span><span class="row">
     <button data-d="0" aria-pressed="false">Fácil</button><button data-d="1" aria-pressed="true">Médio</button><button data-d="2" aria-pressed="false">Difícil</button></span></div>
@@ -2330,7 +2330,7 @@ function think(f,o){
 
 
 /* ---------- finalizadores: um para cada lutador ---------- */
-let FM=2,FIN=null;
+let FM=1,FIN=null;
 const FT={
  wukong:['impale','#c8372d','#e8b84a','Bastão Estendido'],anubis:['reap','#e8c040','#2a6ac0','Pesagem do Coração'],zeus:['bolt','#ffe27a','#ffffff','Raio do Olimpo'],
  thor:['slam','#7ac8ff','#ffffff','Martelo Trovejante'],hercules:['slam','#c89a5a','#6a4a2a','Golpe de Titã'],oni:['slam','#ff5a3a','#3a0a0a','Esmagamento Demoníaco'],
@@ -2450,7 +2450,7 @@ function endRound(){
   if(natalOn())banner=w===0?(NAT[nIdx]==='bonus'?'Tió partido!':'Andar limpo!'):(a.hp<=0?'K.O.!':'Tempo!');
   if(a.hp<=0||b.hp<=0)slow=100;
   beep(110,.7,'sawtooth',.1,-60);
-  if(!net.on&&!RP&&FM&&w>=0&&F[1-w].hp<=0&&F[w].hp>0&&!natalOn()&&(FM===2||F[w].wins>=need()))finStart(w);
+  if(!net.on&&!RP&&FM&&w>=0&&F[1-w].hp<=0&&F[w].hp>0&&!natalOn()&&F[w].wins>=need())finStart(w);
 }
 
 function update(){
@@ -3237,11 +3237,11 @@ paint();
 /* ---------- menu principal, opções e comandos ---------- */
 function saveOpt(){try{localStorage.setItem('arena-opcoes',JSON.stringify({s:soundOn,v:vol,b:blood,d:diff,k:shakeOn,g3:D3,g3u:D3U,hz:HZ,mu:MUS,ts:TS,fm:FM}))}catch(_){}}
 try{const o=JSON.parse(localStorage.getItem('arena-opcoes')||'null');
-  if(o){soundOn=o.s!==false;blood=o.b!==false;shakeOn=o.k!==false;D3U=false;D3=false;HZ=!!o.hz;MUS=o.mu!==false;FM=[0,1,2].includes(+o.fm)?+o.fm:2;TS=[.85,1,1.25].includes(+o.ts)?+o.ts:1;if([0,1,2].includes(o.d))diff=o.d;const v=+o.v;if(v>=0&&v<=1)vol=v}}catch(_){}
+  if(o){soundOn=o.s!==false;blood=o.b!==false;shakeOn=o.k!==false;D3U=false;D3=false;HZ=!!o.hz;MUS=o.mu!==false;FM=+o.fm===0?0:1;TS=[.85,1,1.25].includes(+o.ts)?+o.ts:1;if([0,1,2].includes(o.d))diff=o.d;const v=+o.v;if(v>=0&&v<=1)vol=v}}catch(_){}
 function setBlood(on){blood=on;if(!blood){stains=[];sparks=sparks.filter(s=>!s.blood)}syncOpt();saveOpt()}
 function syncOpt(){
   const on=(el,v)=>{$(el).setAttribute('aria-pressed',v);if(el[1]==='o')$(el).textContent=v?'Ligado':'Desligado'};
-  on('#oSound',soundOn);on('#oBlood',blood);on('#oShake',shakeOn);on('#oHz',HZ);on('#oMus',MUS);$('#oFin').textContent=tr(['Não','Só no último','Sempre'][FM]);$('#oFin').setAttribute('aria-pressed',FM>0);document.documentElement.style.setProperty('--ts',TS);$('#oTs').textContent=TS<1?'Pequeno':TS>1?'Grande':'Médio';
+  on('#oSound',soundOn);on('#oBlood',blood);on('#oShake',shakeOn);on('#oHz',HZ);on('#oMus',MUS);on('#oFin',FM>0);document.documentElement.style.setProperty('--ts',TS);$('#oTs').textContent=TS<1?'Pequeno':TS>1?'Grande':'Médio';
   $('#oVol').value=Math.round(vol*100);paint();
 }
 $('#oSound').onclick=()=>{soundOn=!soundOn;syncOpt();saveOpt()};
@@ -3249,7 +3249,7 @@ $('#oBlood').onclick=()=>setBlood(!blood);
 $('#oShake').onclick=()=>{shakeOn=!shakeOn;syncOpt();saveOpt()};
 $('#oHz').onclick=()=>{HZ=!HZ;syncOpt();saveOpt()};
 $('#oMus').onclick=()=>{MUS=!MUS;syncOpt();saveOpt()};
-$('#oFin').onclick=()=>{FM=(FM+1)%3;syncOpt();saveOpt()};
+$('#oFin').onclick=()=>{FM=FM?0:1;syncOpt();saveOpt()};
 $('#oTs').onclick=()=>{TS=TS===1?1.25:TS>1?.85:1;syncOpt();saveOpt()};
 $('#galClose').onclick=()=>hideModal('mGal');
 $('#replay').onclick=()=>{RP?endReplay():startReplay()};
