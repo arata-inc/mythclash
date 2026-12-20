@@ -1,6 +1,7 @@
 # NUNCA publicar a chave privada do criador
 Painel-do-Criador.html
 keys.json
+Painel-de-Skins.html
 *.token
 *.pem
 # builds

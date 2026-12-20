@@ -3,6 +3,8 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	_ "embed"
 	"net/url"
 	"os"
@@ -56,7 +58,14 @@ func main() {
 			say(msg, 0x40)
 		}
 	}
-	address := (&url.URL{Scheme: "file", Path: "/" + filepath.ToSlash(file)}).String()
+	// a marca da versão no endereço faz o Edge/Chrome abrir sempre o jogo novo,
+	// em vez de reaproveitar uma janela antiga com a versão anterior
+	mark := ""
+	if cur, err := os.ReadFile(file); err == nil {
+		sum := sha256.Sum256(cur)
+		mark = hex.EncodeToString(sum[:6])
+	}
+	address := (&url.URL{Scheme: "file", Path: "/" + filepath.ToSlash(file), RawQuery: "v=" + mark}).String()
 	for _, root := range []string{os.Getenv("ProgramFiles(x86)"), os.Getenv("ProgramFiles"), os.Getenv("LOCALAPPDATA")} {
 		for _, rel := range []string{`Microsoft\Edge\Application\msedge.exe`, `Google\Chrome\Application\chrome.exe`} {
 			browser := filepath.Join(root, rel)
